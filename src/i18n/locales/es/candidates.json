@@ -52,7 +52,7 @@
   "mixup": {
     "title": "Confusiones peligrosas",
     "mistakenFor": "se confunde con",
-    "stop": "Alto: coincide con tu respuesta en {{steps}}.",
+    "stop": "Alto: coincide con lo que respondiste ({{steps}}).",
     "howToTell": "Cómo distinguirlas",
     "warningSign": "Señal de peligro: {{sign}}",
     "needsExpertCheck": "Falta que lo revise una persona experta.",
@@ -116,7 +116,7 @@
     "button": "Ya estoy en casa"
   },
   "keyTraits": {
-    "title": "Rasgos de las {{genus}}",
+    "title": "Rasgos del género {{genus}}",
     "text": "Compruébalos juntos. Que no veas alguno no la descarta: se rompen, se caen o se quedan en la tierra.",
     "missing": "Sin comprobar",
     "of": "{{step}}: {{value}}"

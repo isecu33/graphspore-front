@@ -1,5 +1,6 @@
 import { Button, Textarea } from '@mantine/core';
 import { useClipboard } from '@mantine/hooks';
+import { useSession } from '@/features/session';
 import { useTranslation } from '@/i18n';
 import { useExpertSummary } from './useExpertSummary';
 
@@ -7,11 +8,14 @@ import { useExpertSummary } from './useExpertSummary';
 export function CopySummary() {
   const { t } = useTranslation('candidates');
   const summary = useExpertSummary();
+  const { isUpdating } = useSession();
   const { copy, copied, error } = useClipboard();
   return (
     <>
       <Button
         fullWidth
+        // Until the last answer is checked, the summary would be about the ones before it.
+        disabled={isUpdating}
         onClick={() => {
           copy(summary);
         }}

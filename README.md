@@ -18,9 +18,27 @@ npm run dev
 | `npm run lint`, `npm run typecheck` | Style, import boundaries and types |
 | `npm run i18n:check` | Same texts in every language, all of them used |
 | `npm test` | Unit and component tests, with a fake API |
-| `npm run e2e` | The built app in a browser. `npx playwright install chromium` first, or set `PLAYWRIGHT_CHANNEL=chrome` |
+| `npm run e2e` | The built app in a browser. See [End-to-end tests](#end-to-end-tests) |
 | `npm run api:types` | Types from `openapi.json`. Copy that file from the API repository when the contract changes |
 | `npm run build` | Files to deploy, in `dist` |
+
+## End-to-end tests
+They need a browser: run `npx playwright install chromium` first, or set `PLAYWRIGHT_CHANNEL=chrome` to use the Chrome of the machine.
+
+`npm run e2e` alone runs the smoke tests, with a fake API. CI runs only these, because the API is in a private repository.
+
+The full tests in `e2e/full` walk through the app with the real API. Start it from its own repository, and give its address here:
+
+```sh
+# In the API repository
+npm run build
+PORT=4121 ALLOWED_ORIGINS=http://localhost:4173 TRUSTED_PROXIES=1 node dist/main.js
+
+# Here
+E2E_API_URL=http://localhost:4121 npm run e2e
+```
+
+`TRUSTED_PROXIES=1` lets each test count as another person. Without it they share one limit of requests and some fail with 429. `E2E_PORT` changes the port of the app, which `ALLOWED_ORIGINS` has to match.
 
 ## Deploy it
 `dist` is static and any server can host it, with two needs: unknown paths answer with `index.html`, and `/config.js` holds the address of the API. That address is read when the page opens, so it changes without a new build:

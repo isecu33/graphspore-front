@@ -1,4 +1,4 @@
-import { Alert, Skeleton, Stack, Text } from '@mantine/core';
+import { Alert, Skeleton, Stack, Text, VisuallyHidden } from '@mantine/core';
 import { useCatalog, type Identification } from '@/api';
 import { EmergencyButton } from '@/features/emergency';
 import { ContinueButton, resultState, UpdatingArea } from '@/features/results';
@@ -27,7 +27,7 @@ function useTitle(identification: Identification | undefined): string {
 }
 
 function Results({ identification }: { identification: Identification }) {
-  const { t } = useTranslation('candidates');
+  const { t } = useTranslation(['candidates', 'common']);
   const { candidates, lookalikes, warnings, next, laterSteps } = identification;
   const isFieldDone = next.kind === 'end' || next.stage === HOME_STAGE;
   const state = resultState(identification);
@@ -36,6 +36,7 @@ function Results({ identification }: { identification: Identification }) {
     <>
       {state === 'some' ? (
         <Stack component="section">
+          <VisuallyHidden component="h2">{t('common:nav.candidates')}</VisuallyHidden>
           {!isFieldDone && <Text>{t('unfinished')}</Text>}
           {candidates.length > 1 && <Text>{t('order')}</Text>}
           {candidates.map((candidate, index) => (
@@ -71,7 +72,7 @@ export function CandidatesScreen() {
       <Alert color="danger" variant="filled" title={t('doNotEat.title')}>
         {t('doNotEat.text', { count: species.length })}
       </Alert>
-      {!identification && !error && <Skeleton height={LOADING_HEIGHT} aria-label={t('common:loading')} />}
+      {!identification && !error && <Skeleton height={LOADING_HEIGHT} role="status" aria-label={t('common:loading')} />}
       {identification && (
         <UpdatingArea updating={isUpdating}>
           <Results identification={identification} />

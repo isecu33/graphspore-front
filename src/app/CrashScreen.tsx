@@ -24,6 +24,9 @@ export function CrashScreen() {
         <Alert color="danger" variant="light">
           {t('connection.noDecision')}
         </Alert>
+        <Alert color="danger" variant="light" title={t('emergency.open')}>
+          {t('emergency.text')}
+        </Alert>
         <Button
           onClick={() => {
             clearSavedSession();

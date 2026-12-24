@@ -8,7 +8,7 @@
   "photoCount_other": "{{count}} photos",
   "previous": "Previous picture",
   "next": "Next picture",
-  "goTo": "Go to picture {{number}}",
+  "position": "{{number}} of {{total}}",
   "angle": {
     "top": "From above",
     "side": "From the side",

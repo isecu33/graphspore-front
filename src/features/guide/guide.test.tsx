@@ -205,3 +205,23 @@ it('has nothing to compare in a step without that content', async () => {
   await heading(/^Dig it up/);
   expect(screen.queryByRole('button', { name: /examples/ })).not.toBeInTheDocument();
 });
+
+it.each([
+  ['White gills inside a white skin', true],
+  ['None of these fits', true],
+  ['Pinkish gills, no outer skin', false],
+])('says in words, and not only in red, that a test result is alarming: %s', async (choice, isAlarming) => {
+  open({ answers: { ...upToBase, base: 'plain' }, at: 'next' });
+  await userEvent.click(await radio(choice));
+  expect(await screen.findByRole('alert')).toHaveTextContent('The death cap grows from a white bag');
+  expect(screen.queryAllByText('Take extreme care with this answer')).toHaveLength(isAlarming ? 1 : 0);
+});
+
+it('does not carry the warning of one choice over to another', async () => {
+  open({ answers: upToBase, at: 'next' });
+  await userEvent.click(await radio('A bag or cup'));
+  await screen.findByRole('alert');
+  await userEvent.click(await radio('No bag'));
+  await enabled('Continue');
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});

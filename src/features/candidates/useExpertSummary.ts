@@ -1,5 +1,5 @@
 import { useCatalog, type Candidate } from '@/api';
-import { useSpeciesText } from '@/features/results';
+import { resultState, useSpeciesText } from '@/features/results';
 import { useLabels, useSession } from '@/features/session';
 import { useTranslation } from '@/i18n';
 import { allTests } from './testResults';
@@ -18,6 +18,7 @@ export function useExpertSummary(): string {
   if (!identification) return '';
 
   const { answers, candidates, stillPossibleDangers, mixups, warnings } = identification;
+  const state = resultState(identification);
   const tests = allTests(identification);
   // An expert may know either name.
   const bothNames = (candidate: Candidate) =>
@@ -58,7 +59,12 @@ export function useExpertSummary(): string {
     t('summary.title'),
     t('summary.region', { region: catalog.regionName(settings.region) }),
     ...block(t('summary.answers'), answerLines),
-    ...block(t('summary.candidates'), candidates.length ? candidates.map(bothNames) : [t('summary.noCandidates')]),
+    ...block(
+      t('summary.candidates'),
+      state === 'some'
+        ? candidates.map(bothNames)
+        : [state === 'none' ? t('summary.noCandidates') : t('empty.tooFew.title')],
+    ),
     ...block(t('summary.stillPossible'), stillPossibleDangers.map(bothNames)),
     ...block(t('summary.stops'), stopLines),
     ...block(t('summary.results'), testLines('done')),

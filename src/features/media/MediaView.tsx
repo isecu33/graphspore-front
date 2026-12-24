@@ -108,7 +108,7 @@ export function MediaView({
     );
 
   if (slides.length === 0) {
-    if (isPending) return <Skeleton height={height} radius="xl" aria-label={t('common:loading')} />;
+    if (isPending) return <Skeleton height={height} radius="xl" role="status" aria-label={t('common:loading')} />;
     if (!isError) return null;
     return (
       <MediaFrame height={height}>
@@ -144,21 +144,22 @@ export function MediaView({
           key={`${mediaKey}${showModel}`}
           type="media"
           height="100%"
-          withIndicators
           onSlideChange={(index) => {
             setSlide({ key: mediaKey, index });
           }}
           previousControlProps={{ 'aria-label': t('previous') }}
           nextControlProps={{ 'aria-label': t('next') }}
-          getIndicatorProps={(index) => ({ 'aria-label': t('goTo', { number: index + 1 }) })}
           // Dragging a model turns it. The arrows move past it.
           emblaOptions={{ align: 'start', watchDrag: (_api, event) => !isOnModel(event.target) }}
-          classNames={{ root: classes.carousel, indicators: classes.indicators }}
+          classNames={{ root: classes.carousel }}
         >
           {slides.map(({ id, content }) => (
             <Carousel.Slide key={id}>{content}</Carousel.Slide>
           ))}
         </Carousel>
+        <Text span className={classes.position}>
+          {t('position', { number: (slide.key === mediaKey ? slide.index : 0) + 1, total: slides.length })}
+        </Text>
       </MediaFrame>
       {viewer}
     </>

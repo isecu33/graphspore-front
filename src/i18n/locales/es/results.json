@@ -1,5 +1,5 @@
 {
-  "notInRegion": "no citada en tu zona",
+  "notInRegion": "sin citas en tu zona",
   "withDanger": "{{name}} ({{danger}})",
   "withRegion": "{{name}}, {{region}}",
   "sourceLanguage": {

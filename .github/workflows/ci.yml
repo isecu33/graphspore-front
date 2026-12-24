@@ -25,3 +25,7 @@ jobs:
       - run: npm run i18n:check
       - run: npm test
       - run: npm run build
+      # The smoke tests alone: e2e/full needs the API, which is in a private repository.
+      - run: npm run e2e
+        env:
+          PLAYWRIGHT_CHANNEL: chrome

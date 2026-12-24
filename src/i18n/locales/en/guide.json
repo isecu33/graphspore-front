@@ -24,6 +24,7 @@
     "weak": "This test is only a clue. It is not enough to rule out a dangerous species."
   },
   "preview": {
+    "danger": "Take extreme care with this answer",
     "loading": "Checking for warnings",
     "error": "We could not check for warnings about this answer. Your choice is kept."
   }

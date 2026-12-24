@@ -116,7 +116,7 @@
     "button": "I am home now"
   },
   "keyTraits": {
-    "title": "Traits of {{genus}}",
+    "title": "Key traits of the genus {{genus}}",
     "text": "Check them together. Not seeing one does not rule it out: they break, fall off or stay in the ground.",
     "missing": "Not checked",
     "of": "{{step}}: {{value}}"

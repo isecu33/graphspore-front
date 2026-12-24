@@ -1,4 +1,4 @@
-import { Box, Stack, Text, VisuallyHidden } from '@mantine/core';
+import { Box, Group, Stack, Text, VisuallyHidden } from '@mantine/core';
 import { useEffect, useRef, useState } from 'react';
 import { useCatalog, type AnswerStep } from '@/api';
 import { canCompare, CompareButton, ComparePanel } from '@/features/compare';
@@ -59,8 +59,9 @@ export function AnswerStepView({ found }: { found: AnswerStep }) {
     answer(stepId, picked);
   };
 
-  const pickedMedia = choices.find(({ id }) => id === picked);
-  const stage = pickedMedia && hasMedia(pickedMedia.mediaKey) ? pickedMedia : { mediaKey: step.howKey, lookAt: null };
+  /** The choices show themselves, so they go first and the picture of how to look comes after them. */
+  const choicesHavePictures = choices.some(({ mediaKey }) => hasMedia(mediaKey));
+  const picture = <MediaView mediaKey={step.howKey} />;
   const isOvernightTest = found.kind === 'test' && step.stage === 'print';
   return (
     <ScreenLayout
@@ -83,19 +84,22 @@ export function AnswerStepView({ found }: { found: AnswerStep }) {
         />
       }
     >
-      {comparable && (
-        <CompareButton
-          size="md"
-          onClick={() => {
-            setCompareAt([]);
-          }}
-        />
-      )}
       {found.kind === 'test' && <TestIntro test={found.step} />}
       <Text>{labels.text(step.instructions)}</Text>
       {found.kind === 'question' && found.step.tip && <StepTip tip={found.step.tip} />}
-      <MediaModeControl mediaKeys={[step.howKey, ...choices.map(({ mediaKey }) => mediaKey)]} />
-      <MediaView mediaKey={stage.mediaKey} lookAt={stage.lookAt} />
+      <Group gap="sm">
+        {comparable && (
+          <CompareButton
+            size="md"
+            flex="1 1 auto"
+            onClick={() => {
+              setCompareAt([]);
+            }}
+          />
+        )}
+        <MediaModeControl mediaKeys={[step.howKey, ...choices.map(({ mediaKey }) => mediaKey)]} />
+      </Group>
+      {!choicesHavePictures && picture}
       <StepChoices
         found={found}
         choices={choices}
@@ -118,6 +122,7 @@ export function AnswerStepView({ found }: { found: AnswerStep }) {
           )
         }
       />
+      {choicesHavePictures && picture}
       <ComparePanel
         stepId={stepId}
         choices={choices}

@@ -40,6 +40,9 @@ it('closes one sheet at a time with Escape', async () => {
     expect(screen.queryByRole('dialog', { name: 'Inner' })).not.toBeInTheDocument();
   });
   expect(onClose).not.toHaveBeenCalled();
+  await waitFor(() => {
+    expect(screen.getByRole('button', { name: 'Open' })).toHaveFocus();
+  });
   await userEvent.keyboard('{Escape}');
   expect(onClose).toHaveBeenCalledOnce();
 });

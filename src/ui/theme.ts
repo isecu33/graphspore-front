@@ -142,7 +142,7 @@ export const theme = createTheme({
     RadioGroup: RadioGroup.extend({ classNames: { label: classes.groupLabel } }),
     Switch: Switch.extend({
       defaultProps: { size: 'md', labelPosition: 'left' },
-      classNames: { body: classes.switchBody, labelWrapper: classes.switchLabel },
+      classNames: { body: classes.switchBody, labelWrapper: classes.switchLabel, track: classes.switchTrack },
     }),
     // A sheet that rises from the bottom, one column wide like the rest of the app.
     Drawer: Drawer.extend({
@@ -159,7 +159,7 @@ export const theme = createTheme({
     Progress: Progress.extend({ defaultProps: { size: 'sm' } }),
     Carousel: Carousel.extend({
       defaultProps: { emblaOptions: { align: 'start' }, controlSize: TOUCH },
-      classNames: { control: classes.carouselControl, indicator: classes.carouselIndicator },
+      classNames: { control: classes.carouselControl },
     }),
     CarouselSlide: CarouselSlide.extend({}),
   },
@@ -186,7 +186,8 @@ export const cssVariablesResolver: CSSVariablesResolver = () => ({
     '--mantine-color-disabled-color': '#59606c',
     '--mantine-color-error': 'var(--mantine-color-danger-6)',
     '--mantine-color-anchor': 'var(--mantine-color-accent-6)',
-    '--mantine-color-danger-text': 'var(--mantine-color-danger-6)',
+    // One shade darker than the fill, to be readable on --gs-danger-soft.
+    '--mantine-color-danger-text': 'var(--mantine-color-danger-7)',
     '--mantine-color-accent-text': 'var(--mantine-color-accent-6)',
     '--gs-on-accent': '#ffffff',
     '--gs-on-danger': '#ffffff',

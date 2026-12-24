@@ -16,7 +16,7 @@ export function ChooseButton({ name, isPicked, onClick }: ChooseButtonProps) {
       px="sm"
       size="md"
       variant="filled"
-      aria-label={t('chooseNamed', { choice: name })}
+      aria-label={isPicked ? t('keepNamed', { choice: name }) : t('chooseNamed', { choice: name })}
       onClick={onClick}
     >
       {isPicked ? t('keep') : t('choose')}

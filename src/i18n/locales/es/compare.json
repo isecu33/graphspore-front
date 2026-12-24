@@ -18,6 +18,7 @@
   "choose": "Elegir esta",
   "keep": "Seguir con esta",
   "chooseNamed": "Elegir esta: {{choice}}",
+  "keepNamed": "Seguir con esta: {{choice}}",
   "pick": "Elige las que quieras ver juntas",
   "pickMore": "Elige al menos dos para compararlas."
 }

@@ -1,40 +1,28 @@
 import { Alert, Button, Stack } from '@mantine/core';
-import type { ReactNode } from 'react';
-import type { Preview, Warning } from '@/api';
+import type { Preview } from '@/api';
+import { WarningNote } from '@/features/results';
 import { useLabels } from '@/features/session';
 import { useTranslation } from '@/i18n';
-import { LinkList } from '@/ui';
 import type { Warnings } from './useWarnings';
 
-const siteName = (url: string) => new URL(url).hostname.replace(/^www\./, '');
-
-interface NoteProps extends Pick<Warning, 'severity' | 'source'> {
-  title?: string;
-  children: ReactNode;
-}
-function Note({ severity, title, source, children }: NoteProps) {
-  const { t } = useTranslation(['guide', 'common']);
-  return (
-    <Alert title={title} {...(severity === 'danger' && { color: 'danger', variant: 'light' })}>
-      {children}
-      <LinkList mt="xs" label={t('common:source')} links={[{ title: siteName(source), url: source }]} />
-    </Alert>
-  );
-}
-
 function PreviewNotes({ warnings, explanation }: Preview) {
+  const { t } = useTranslation('guide');
   const labels = useLabels();
   return (
     <>
       {warnings.map(({ id, severity, title, text, source }) => (
-        <Note key={id} severity={severity} title={labels.text(title)} source={source}>
+        <WarningNote key={id} severity={severity} title={labels.text(title)} source={source}>
           {labels.text(text)}
-        </Note>
+        </WarningNote>
       ))}
       {explanation && (
-        <Note severity={explanation.severity} source={explanation.source}>
+        <WarningNote
+          severity={explanation.severity}
+          title={explanation.severity === 'danger' ? t('preview.danger') : undefined}
+          source={explanation.source}
+        >
           {labels.text(explanation.text)}
-        </Note>
+        </WarningNote>
       )}
     </>
   );

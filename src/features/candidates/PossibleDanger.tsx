@@ -1,5 +1,4 @@
-import { Anchor, List, Text } from '@mantine/core';
-import { Fragment } from 'react';
+import { Button, Group, List, Text } from '@mantine/core';
 import { useCatalog, type Candidate } from '@/api';
 import { useSpeciesText } from '@/features/results';
 import { useLabels, useSession } from '@/features/session';
@@ -16,23 +15,23 @@ export function PossibleDanger({ danger }: { danger: Candidate }) {
     <List.Item>
       <Text fw={600}>{species.withRegion(danger)}</Text>
       <Text size="sm">
-        {danger.conflicts.length === 0
-          ? t('stillPossible.noConflicts')
-          : danger.conflicts.map((stepId, index) => (
-              <Fragment key={stepId}>
-                {index === 0 ? `${t('stillPossible.conflicts')} ` : ', '}
-                <Anchor
-                  component="button"
-                  type="button"
-                  onClick={() => {
-                    goTo(stepId, { returnTo: 'candidates' });
-                  }}
-                >
-                  {labels.stepName(stepId).toLowerCase()}
-                </Anchor>
-              </Fragment>
-            ))}
+        {danger.conflicts.length === 0 ? t('stillPossible.noConflicts') : t('stillPossible.conflicts')}
       </Text>
+      {danger.conflicts.length > 0 && (
+        <Group gap="xs" my="xs">
+          {danger.conflicts.map((stepId) => (
+            <Button
+              key={stepId}
+              size="sm"
+              onClick={() => {
+                goTo(stepId, { returnTo: 'candidates' });
+              }}
+            >
+              {labels.stepName(stepId)}
+            </Button>
+          ))}
+        </Group>
+      )}
       <Text size="sm">{labels.text(catalog.species(danger.speciesId)?.note ?? '')}</Text>
     </List.Item>
   );
