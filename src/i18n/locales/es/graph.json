@@ -39,7 +39,7 @@
   },
   "whatIf": "¿Y si fuera «{{answer}}»?",
   "yourAnswer": "Tu respuesta",
-  "otherAnswer": "La otra respuesta",
+  "otherAnswer": "Otra respuesta",
   "lead": {
     "now": "Ahora la primera candidata es {{name}}.",
     "other": "Con esa respuesta sería {{name}}.",

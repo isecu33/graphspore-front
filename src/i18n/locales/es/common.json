@@ -64,7 +64,7 @@
   "restart": {
     "button": "Reiniciar",
     "doneTitle": "Empiezas con otra seta",
-    "doneText": "La anterior sigue guardada. También puedes volver a ella desde la pantalla de inicio.",
+    "doneText": "La anterior sigue guardada. También puedes volver a abrirla desde la pantalla de inicio.",
     "undo": "Deshacer"
   }
 }

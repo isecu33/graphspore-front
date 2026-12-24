@@ -64,7 +64,7 @@
   "restart": {
     "button": "Restart",
     "doneTitle": "You are starting with another mushroom",
-    "doneText": "The previous one is still saved. You can also go back to it from the start screen.",
+    "doneText": "The previous one is still saved. You can also open it again from the start screen.",
     "undo": "Undo"
   }
 }

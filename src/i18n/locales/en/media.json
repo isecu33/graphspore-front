@@ -28,7 +28,7 @@
   "model": "3D model, for guidance",
   "modelOf": "3D model, for guidance: {{description}}",
   "modelPress": "3D model. The blue mark is only an example.",
-  "cutOpen": "Cut open",
+  "cutOpen": "See the cut",
   "cutClose": "Close the cut",
   "credits": {
     "title": "Photos and licences",

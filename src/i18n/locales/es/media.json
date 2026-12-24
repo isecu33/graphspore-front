@@ -28,7 +28,7 @@
   "model": "Modelo 3D orientativo",
   "modelOf": "Modelo 3D orientativo: {{description}}",
   "modelPress": "Modelo 3D. La mancha azul es solo un ejemplo.",
-  "cutOpen": "Cortar",
+  "cutOpen": "Ver el corte",
   "cutClose": "Cerrar el corte",
   "credits": {
     "title": "Fotos y licencias",

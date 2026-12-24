@@ -48,7 +48,7 @@ it('shows all photos with author, licence and the note about the background', as
 it('mounts the model, cuts it and disposes of it', async () => {
   const { unmount } = renderApp(<MediaView mediaKey="base/sac" mode="3d" />, { settings: { language: 'en' } });
   expect(await screen.findByText('3D model, for guidance: Torn bag')).toBeInTheDocument();
-  await userEvent.click(screen.getByRole('button', { name: 'Cut open' }));
+  await userEvent.click(screen.getByRole('button', { name: 'See the cut' }));
   expect(engineModel.cut).toHaveBeenLastCalledWith(true);
   await userEvent.click(screen.getByRole('button', { name: 'Close the cut' }));
   expect(engineModel.cut).toHaveBeenLastCalledWith(false);

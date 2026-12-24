@@ -3,7 +3,7 @@
   "title_other": "{{count}} candidates to take to an expert",
   "doNotEat": {
     "title": "Do not eat it",
-    "text": "What you see here are candidates, not an identification. The app knows {{count}} kinds out of many thousands, so yours may not be here."
+    "text": "What you see here are candidates, not an identification. The app knows {{count}} species out of many thousands, so yours may not be here."
   },
   "unfinished": "There are steps left. This will change as you go on.",
   "order": "When several fit about equally, the more dangerous one comes first.",
