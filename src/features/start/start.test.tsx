@@ -14,11 +14,11 @@ it('warns before anything else and begins', async () => {
 it('starts an example at once, and the mushroom that was open can be brought back', async () => {
   const app = renderApp(<StartScreen />, { answers: { form: 'pits' }, at: 'start', settings: { language: 'en' } });
   expect(screen.getByRole('button', { name: 'Continue' })).toBeInTheDocument();
-  expect(screen.queryByRole('button', { name: 'Go back to the previous mushroom' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Open the previous mushroom' })).not.toBeInTheDocument();
   await userEvent.click(screen.getByRole('button', { name: 'Practise with an example' }));
   await userEvent.click(await screen.findByRole('button', { name: 'Greenish cap under an oak' }));
   expect(app.session().answers.form).toBe('cap');
-  await userEvent.click(await screen.findByRole('button', { name: 'Go back to the previous mushroom' }));
+  await userEvent.click(await screen.findByRole('button', { name: 'Open the previous mushroom' }));
   expect(app.session().answers).toEqual({ form: 'pits' });
   expect(app.path()).toBe('/guide');
 });

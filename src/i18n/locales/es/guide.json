@@ -24,6 +24,7 @@
     "weak": "Esta prueba es solo una pista. No basta para descartar una especie peligrosa."
   },
   "preview": {
+    "danger": "Ten muchísimo cuidado con esta respuesta",
     "loading": "Comprobando si hay avisos",
     "error": "No se ha podido comprobar si hay avisos sobre esta respuesta. Tu elección se conserva."
   }

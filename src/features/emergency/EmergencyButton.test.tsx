@@ -21,3 +21,11 @@ it('puts the numbers of the chosen region first and folds the others', async () 
   await userEvent.click(screen.getByRole('button', { name: 'Numbers for other places' }));
   expect(await screen.findByRole('link', { name: /^Call 112/ })).toBeInTheDocument();
 });
+
+it('says so when there is no number for the region, and keeps the others in reach', async () => {
+  await openFor('oceania');
+  expect(screen.getByText(/We do not have a number for your region/)).toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: 'Numbers for other places' }));
+  await screen.findByRole('link', { name: /^Call 112/ });
+  expect(numbers()).toHaveLength(3);
+});

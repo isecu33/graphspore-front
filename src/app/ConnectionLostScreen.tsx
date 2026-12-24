@@ -1,5 +1,7 @@
 import { Alert, Button } from '@mantine/core';
 import { ApiError } from '@/api';
+import { SavedEmergencyContacts } from '@/features/emergency';
+import { NextTimeHint } from '@/features/offline';
 import { useTranslation } from '@/i18n';
 import { ScreenLayout } from '@/ui';
 
@@ -21,9 +23,14 @@ export function ConnectionLostScreen({ error, onRetry, retrying }: ConnectionLos
       }
     >
       <p>{t(`connection.${error instanceof ApiError ? error.kind : 'server'}`)}</p>
+      <NextTimeHint />
       <Alert color="danger" variant="light">
         {t('connection.noDecision')}
       </Alert>
+      <Alert color="danger" variant="light" title={t('emergency.open')}>
+        {t('emergency.text')}
+      </Alert>
+      <SavedEmergencyContacts />
     </ScreenLayout>
   );
 }

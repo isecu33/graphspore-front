@@ -5,4 +5,5 @@ export { genusOf, KEY_TRAITS, stepOfTrait } from './keyTraits';
 export { TraitTag } from './TraitTag';
 export { SourceLinks } from './SourceLinks';
 export { UpdatingArea } from './UpdatingArea';
+export { WarningNote } from './WarningNote';
 export { useSpeciesText, type SpeciesText } from './useSpeciesText';

@@ -3,13 +3,16 @@
 }
 
 /* Over the picture, clear of the credits at the bottom. */
-.indicators {
+.position {
   inset: 10px auto auto 10px;
-  justify-content: flex-start;
-  max-width: 60%;
-  padding: 6px 8px;
+  width: auto;
+  height: auto;
+  padding: 6px 12px;
   border-radius: 999px;
   background: var(--gs-media-scrim);
+  color: var(--gs-on-media);
+  font-size: var(--mantine-font-size-sm);
+  font-variant-numeric: tabular-nums;
 }
 
 .credits {

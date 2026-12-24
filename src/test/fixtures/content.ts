@@ -29,6 +29,8 @@ export const content: Content = {
     { id: 'any', name: 'Anywhere' },
     { id: 'europe', name: 'Europe' },
     { id: 'north_america', name: 'North America' },
+    // No emergency number is known for it.
+    { id: 'oceania', name: 'Oceania' },
   ],
   stages: [
     { id: 'spot', name: 'Spot it' },

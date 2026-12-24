@@ -1,8 +1,9 @@
 import { Drawer, factory, useProps, type DrawerProps, type Factory } from '@mantine/core';
 import { useId } from 'react';
 import classes from './Sheet.module.css';
+import { useOpenerFocus } from './useOpenerFocus';
 
-export interface SheetProps extends Omit<DrawerProps, 'closeButtonProps' | 'stackId' | 'size'> {
+export interface SheetProps extends Omit<DrawerProps, 'closeButtonProps' | 'stackId' | 'size' | 'returnFocus'> {
   /** Name of the close button. */
   closeLabel: string;
   /** Takes the whole height of the phone. By default the sheet is as high as its content. */
@@ -20,9 +21,11 @@ export type SheetFactory = Factory<{
  */
 export const Sheet = factory<SheetFactory>((_props) => {
   const { closeLabel, fullHeight, classNames, ...others } = useProps('Sheet', null, _props);
+  useOpenerFocus(others.opened);
   return (
     <Drawer
       {...others}
+      returnFocus={false}
       stackId={useId()}
       closeButtonProps={{ 'aria-label': closeLabel }}
       classNames={fullHeight ? { content: classes.fullHeight, body: classes.fullBody } : classNames}

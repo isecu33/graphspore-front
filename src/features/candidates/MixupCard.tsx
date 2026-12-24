@@ -42,7 +42,7 @@ export function MixupCard({ match: { mixupId, stop, tests } }: { match: MixupMat
         <SimilarTitle name={name} other={other} />
         {stop.length > 0 && (
           <Text fw={600} c="danger">
-            {t('mixup.stop', { steps: stop.map(stepName).join(', ') })}
+            {t('mixup.stop', { steps: stop.map(stepName).join(' · ') })}
           </Text>
         )}
         <Text>{labels.text(mixup.text)}</Text>

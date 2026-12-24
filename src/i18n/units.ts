@@ -21,10 +21,8 @@ const LENGTHS = new RegExp(String.raw`(${NUMBER})(?:( a | to | y | and | o | or 
 /** The API writes sizes in centimetres, such as "5 to 10 cm". This rewrites them in inches when asked. */
 export function convertLengths(text: string, unit: LengthUnit, language: AppLanguage): string {
   if (unit === 'cm') return text;
-  const convert = (value: string) => {
-    const inches = String(toInches(Number(value.replace(',', '.'))));
-    return language === 'es' ? inches.replace('.', ',') : inches;
-  };
+  const numbers = new Intl.NumberFormat(language);
+  const convert = (value: string) => numbers.format(toInches(Number(value.replace(',', '.'))));
   return text.replace(LENGTHS, (_match, from: string, joiner?: string, to?: string) =>
     joiner && to ? `${convert(from)}${joiner}${convert(to)} in` : `${convert(from)} in`,
   );

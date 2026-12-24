@@ -98,6 +98,15 @@ canCompare(choices)                                      // false while the cont
 <ComparePanel stepId choices openAt={null | ids} picked onChoose onClose />   // one id opens there, more than one side by side
 ```
 
+`@/features/offline`
+```tsx
+<OfflineCard variant="short|full" />      // short: start screen. full: settings, with more photos and deleting
+<ExternalLinks links label />             // LinkList that says when it needs a connection. Use it for every link to another site
+<NeedsConnection />                       // the same words alone, beside other links
+<NextTimeHint />                          // for errors of connection, when nothing is downloaded
+useIsOnline()
+```
+
 `@/features/emergency`: `<EmergencyButton />`, takes Button props. For the start, the expert step, the settings and the candidates.
 
 `@/features/results`, for everything that shows candidates or species
@@ -142,6 +151,7 @@ useCatalog();   // content, question(id), test(id), answerStep(stepId), choices(
 usePreview(input, stepId, choice);   // choice null: does nothing
 useGraph(input);
 useMedia();
+useOffline();   // { state, source, download(withLarge), cancel(), remove(), ... }. offlineStatus(state) says what to show
 ```
 Use `catalog.choices(stepId, answers)` and not `question.choices`, because some do not apply after an earlier answer.
 

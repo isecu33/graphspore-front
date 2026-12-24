@@ -41,7 +41,7 @@ export function GraphScreen() {
           </Button>
         </Alert>
       )}
-      {!graph && !error && <Skeleton height={LOADING_HEIGHT} aria-label={t('common:loading')} />}
+      {!graph && !error && <Skeleton height={LOADING_HEIGHT} role="status" aria-label={t('common:loading')} />}
       {graph && (
         <UpdatingArea updating={isPlaceholderData || isUpdating}>
           <Text>

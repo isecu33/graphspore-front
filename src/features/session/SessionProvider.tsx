@@ -66,10 +66,16 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       const following = index < 0 ? undefined : path[index + 1];
       return (following && stepFromVisited(following, catalog)) ?? stepFromRef(data.next);
     }
-    const show = (tab: Tab) => void navigate(TAB_PATHS[tab]);
+    /** Each step of the guide has the same address. Going there again would only fill the history of the browser. */
+    const goToPath = (path: string) => {
+      if (path !== pathname) void navigate(path);
+    };
+    const show = (tab: Tab) => {
+      goToPath(TAB_PATHS[tab]);
+    };
     const move = (next: Cursor) => {
       dispatch({ type: 'moved', cursor: next });
-      if (next.kind === 'start') void navigate('/');
+      if (next.kind === 'start') goToPath('/');
       else show('guide');
     };
     const tab = tabOf(pathname);

@@ -143,6 +143,12 @@
   flex: 1;
 }
 
+/* Off has to be seen too, and not look disabled. */
+input:not(:checked) + .switchTrack {
+  background-color: var(--mantine-color-dimmed);
+  border-color: var(--mantine-color-dimmed);
+}
+
 .sheetInner {
   justify-content: center;
 }
@@ -156,8 +162,9 @@
   padding-bottom: env(safe-area-inset-bottom);
 }
 
+/* Level with the close button, also when the title takes two lines. */
 .sheetHeader {
-  align-items: flex-start;
+  align-items: center;
 }
 
 .sheetTitle {
@@ -175,16 +182,6 @@
   &[data-inactive] {
     opacity: 0;
     pointer-events: none;
-  }
-}
-
-.carouselIndicator {
-  width: 8px;
-  height: 8px;
-  transition: width 150ms ease;
-
-  &[data-active] {
-    width: 20px;
   }
 }
 

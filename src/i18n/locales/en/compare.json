@@ -18,6 +18,7 @@
   "choose": "Choose this",
   "keep": "Keep this one",
   "chooseNamed": "Choose this: {{choice}}",
+  "keepNamed": "Keep this one: {{choice}}",
   "pick": "Pick the ones to see together",
   "pickMore": "Pick at least two to compare them."
 }

@@ -25,4 +25,9 @@
   bottom: 10px;
   display: flex;
   gap: 8px;
+
+  /* The picture under them can be white. */
+  & > * {
+    border-color: var(--mantine-color-default-border);
+  }
 }

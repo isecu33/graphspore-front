@@ -161,3 +161,32 @@ it('compares the examples before an answer is changed, and shows the new choice 
     returnTo: 'graph',
   });
 });
+
+it('shows the warnings of another answer before it can be taken', async () => {
+  const app = renderApp(<GraphScreen />, { answers: ANSWERS, doneActions: DONE, path: '/graph' });
+  await userEvent.click(await screen.findByRole('button', { name: /If it were: A bag or cup/ }));
+  const sheet = within(await screen.findByRole('dialog'));
+  const change = await sheet.findByRole('button', { name: 'Change my answer to this' });
+  await waitFor(() => {
+    expect(change).toBeEnabled();
+  });
+  expect(sheet.getByText('A bag at the foot is a stop sign')).toBeInTheDocument();
+  expect(app.session().answers.base).toBe('plain');
+});
+
+it('does not let an answer be changed when what it changes is not known', async () => {
+  renderApp(<GraphScreen />, { answers: ANSWERS, doneActions: DONE, path: '/graph' });
+  const branch = await screen.findByRole('button', { name: /If it were: A bag or cup/ });
+  server.use(http.post('*/v1/identify', () => new HttpResponse(null, { status: 400 })));
+  await userEvent.click(branch);
+  expect(await screen.findByText('What would change could not be checked')).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Change my answer to this' })).not.toBeInTheDocument();
+});
+
+it('says every danger in words', async () => {
+  renderApp(<GraphScreen />, { answers: ANSWERS, doneActions: DONE, path: '/graph' });
+  const fan = within(await screen.findByRole('group', { name: 'Candidates' }));
+  expect(fan.getByRole('button', { name: /Death cap/ })).toHaveTextContent('Deadly');
+  for (const branch of document.querySelectorAll('[data-danger]:has(button)'))
+    expect(branch).toHaveTextContent(/\((deadly|poisonous)\)/);
+});

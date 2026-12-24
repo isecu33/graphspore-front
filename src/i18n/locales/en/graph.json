@@ -39,7 +39,7 @@
   },
   "whatIf": "What if it were “{{answer}}”?",
   "yourAnswer": "Your answer",
-  "otherAnswer": "The other answer",
+  "otherAnswer": "Another answer",
   "lead": {
     "now": "The first candidate is now {{name}}.",
     "other": "With that answer it would be {{name}}.",

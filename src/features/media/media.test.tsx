@@ -48,7 +48,7 @@ it('shows all photos with author, licence and the note about the background', as
 it('mounts the model, cuts it and disposes of it', async () => {
   const { unmount } = renderApp(<MediaView mediaKey="base/sac" mode="3d" />, { settings: { language: 'en' } });
   expect(await screen.findByText('3D model, for guidance: Torn bag')).toBeInTheDocument();
-  await userEvent.click(screen.getByRole('button', { name: 'Cut open' }));
+  await userEvent.click(screen.getByRole('button', { name: 'See the cut' }));
   expect(engineModel.cut).toHaveBeenLastCalledWith(true);
   await userEvent.click(screen.getByRole('button', { name: 'Close the cut' }));
   expect(engineModel.cut).toHaveBeenLastCalledWith(false);
@@ -100,6 +100,9 @@ it('follows the choice of the person everywhere', async () => {
 it('says when a photo or the whole list cannot be loaded', async () => {
   const { unmount } = renderApp(<MediaView mediaKey="species/camp" />, { settings: { language: 'en' } });
   fireEvent.error(await screen.findByRole('img'));
+  // The small one may be there when the large one is not.
+  expect(screen.getByRole('img')).toHaveAttribute('src', expect.stringContaining('/thumb/229358247.jpg'));
+  fireEvent.error(screen.getByRole('img'));
   expect(screen.getByText('This photo could not be loaded.')).toBeInTheDocument();
   unmount();
 

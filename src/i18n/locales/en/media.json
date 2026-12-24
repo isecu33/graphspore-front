@@ -8,7 +8,7 @@
   "photoCount_other": "{{count}} photos",
   "previous": "Previous picture",
   "next": "Next picture",
-  "goTo": "Go to picture {{number}}",
+  "position": "{{number}} of {{total}}",
   "angle": {
     "top": "From above",
     "side": "From the side",
@@ -21,6 +21,7 @@
   },
   "backgroundDarkened": "background darkened",
   "photoError": "This photo could not be loaded.",
+  "notSaved": "This photo is not downloaded.",
   "loadError": "The pictures could not be loaded.",
   "modelError": "The 3D model could not be loaded.",
   "modelShort": "3D model",
@@ -28,7 +29,7 @@
   "model": "3D model, for guidance",
   "modelOf": "3D model, for guidance: {{description}}",
   "modelPress": "3D model. The blue mark is only an example.",
-  "cutOpen": "Cut open",
+  "cutOpen": "See the cut",
   "cutClose": "Close the cut",
   "credits": {
     "title": "Photos and licences",

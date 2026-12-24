@@ -8,7 +8,7 @@
   "photoCount_other": "{{count}} fotos",
   "previous": "Imagen anterior",
   "next": "Imagen siguiente",
-  "goTo": "Ir a la imagen {{number}}",
+  "position": "{{number}} de {{total}}",
   "angle": {
     "top": "Desde arriba",
     "side": "De lado",
@@ -21,6 +21,7 @@
   },
   "backgroundDarkened": "fondo oscurecido",
   "photoError": "No se ha podido cargar esta foto.",
+  "notSaved": "Esta foto no está descargada.",
   "loadError": "No se han podido cargar las imágenes.",
   "modelError": "No se ha podido cargar el modelo 3D.",
   "modelShort": "Modelo 3D",
@@ -28,7 +29,7 @@
   "model": "Modelo 3D orientativo",
   "modelOf": "Modelo 3D orientativo: {{description}}",
   "modelPress": "Modelo 3D. La mancha azul es solo un ejemplo.",
-  "cutOpen": "Cortar",
+  "cutOpen": "Ver el corte",
   "cutClose": "Cerrar el corte",
   "credits": {
     "title": "Fotos y licencias",

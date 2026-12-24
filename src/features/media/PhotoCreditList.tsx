@@ -1,6 +1,7 @@
 import { Stack, Text } from '@mantine/core';
 import { Fragment } from 'react';
 import type { Photo } from '@/api';
+import { NeedsConnection } from '@/features/offline';
 import { PhotoCredit } from './PhotoCredit';
 
 /** Photos by species, each with links to its page and licence. */
@@ -10,6 +11,7 @@ export function PhotoCreditList({ photos }: { photos: readonly Photo[] }) {
   const taxa = [...byTaxon].sort(([a], [b]) => a.localeCompare(b));
   return (
     <Stack>
+      <NeedsConnection />
       {taxa.map(([taxon, taxonPhotos]) => (
         <div key={taxon}>
           <Text fs="italic">{taxon}</Text>

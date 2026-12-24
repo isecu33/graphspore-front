@@ -2,7 +2,7 @@ import { Alert, Button, List, Stack, Text } from '@mantine/core';
 import { useState } from 'react';
 import { useCatalog } from '@/api';
 import { canCompare, CompareButton, ComparePanel } from '@/features/compare';
-import { useSpeciesText } from '@/features/results';
+import { useSpeciesText, WarningNote } from '@/features/results';
 import { useLabels, useSession } from '@/features/session';
 import { useTranslation } from '@/i18n';
 import { AnswerComparison } from './AnswerComparison';
@@ -18,7 +18,7 @@ export function DeviationDetails({ stepId, deviation, onClose }: OpenDeviation &
   const { goTo, answer, pick, answers, identification } = useSession();
   const choices = catalog.choices(stepId, answers);
   const [compareAt, setCompareAt] = useState<readonly string[] | null>(null);
-  const { dropped, error, retry } = useAnswerChange(stepId, deviation.choice);
+  const { change, error, retry } = useAnswerChange(stepId, deviation.choice);
   const lead = identification?.candidates[0]?.speciesId;
   const current = identification?.answers[stepId];
   const { choice, changesLead, leadSpeciesId, newDangers } = deviation;
@@ -69,10 +69,16 @@ export function DeviationDetails({ stepId, deviation, onClose }: OpenDeviation &
           </List>
         </Alert>
       )}
-      {dropped && dropped.length > 0 && (
+      {/* The button below saves the answer without going through its step, so its warnings must be here. */}
+      {change?.warnings.map(({ id, severity, title, text, source }) => (
+        <WarningNote key={id} severity={severity} title={labels.text(title)} source={source}>
+          {labels.text(text)}
+        </WarningNote>
+      ))}
+      {change && change.dropped.length > 0 && (
         <Alert title={t('dropped')}>
           <List>
-            {dropped.map((id) => (
+            {change.dropped.map((id) => (
               <List.Item key={id}>{labels.stepName(id)}</List.Item>
             ))}
           </List>
@@ -98,7 +104,7 @@ export function DeviationDetails({ stepId, deviation, onClose }: OpenDeviation &
       ) : (
         <Button
           fullWidth
-          loading={!dropped}
+          loading={!change}
           onClick={() => {
             onClose();
             answer(stepId, choice, { returnTo: 'graph' });

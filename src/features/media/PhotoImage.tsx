@@ -1,7 +1,7 @@
-import { Center, Image, Text } from '@mantine/core';
-import { useState } from 'react';
+import { Image } from '@mantine/core';
 import { useApiLanguage, type Photo } from '@/api';
-import { useTranslation } from '@/i18n';
+import { PhotoMissing } from './PhotoMissing';
+import { usePhotoUrl } from './usePhotoUrl';
 
 interface PhotoImageProps {
   photo: Photo;
@@ -10,21 +10,11 @@ interface PhotoImageProps {
 
 /** One photo that fills its frame around the point of interest. */
 export function PhotoImage({ photo, size }: PhotoImageProps) {
-  const { t } = useTranslation('media');
   const language = useApiLanguage();
-  const [failedUrl, setFailedUrl] = useState<string | null>(null);
-  const url = size === 'thumb' ? photo.thumbUrl : photo.url;
+  const { url, preview, onError } = usePhotoUrl(photo, size);
   const [x = 0.5, y = 0.5] = photo.focus;
-
-  if (failedUrl === url) {
-    return (
-      <Center component="span" p="xs">
-        <Text span size="xs" c="dimmed" ta="center">
-          {t('photoError')}
-        </Text>
-      </Center>
-    );
-  }
+  const position = `${x * 100}% ${y * 100}%`;
+  if (!url) return <PhotoMissing />;
   return (
     <Image
       src={url}
@@ -32,10 +22,11 @@ export function PhotoImage({ photo, size }: PhotoImageProps) {
       loading="lazy"
       radius={0}
       fit="cover"
-      style={{ objectPosition: `${x * 100}% ${y * 100}%` }}
-      onError={() => {
-        setFailedUrl(url);
+      style={{
+        objectPosition: position,
+        ...(preview && { background: `${position} / cover no-repeat url("${preview}")` }),
       }}
+      onError={onError}
     />
   );
 }

@@ -3,7 +3,7 @@
   "title_other": "{{count}} candidatas para llevar a una persona experta",
   "doNotEat": {
     "title": "No te la comas",
-    "text": "Lo que ves aquí son candidatas, no una identificación. La app conoce {{count}} tipos entre muchos miles, así que la tuya puede no estar aquí."
+    "text": "Lo que ves aquí son candidatas, no una identificación. La app conoce {{count}} especies entre muchos miles, así que la tuya puede no estar aquí."
   },
   "unfinished": "Todavía faltan pasos. Esto cambiará según avances.",
   "order": "Si varias encajan parecido, la más peligrosa va primero.",
@@ -52,7 +52,7 @@
   "mixup": {
     "title": "Confusiones peligrosas",
     "mistakenFor": "se confunde con",
-    "stop": "Alto: coincide con tu respuesta en {{steps}}.",
+    "stop": "Alto: coincide con lo que respondiste ({{steps}}).",
     "howToTell": "Cómo distinguirlas",
     "warningSign": "Señal de peligro: {{sign}}",
     "needsExpertCheck": "Falta que lo revise una persona experta.",
@@ -107,7 +107,7 @@
     "pointsTo": "El resultado apunta a: {{name}}.",
     "atHome": "Se puede confirmar en casa con la esporada:"
   },
-  "about": "Datos consultados el 23 y el 24 de diciembre de 2026 en las fuentes enlazadas. Los estudios respaldan sobre todo toxicidad, confusiones y distribución; las formas y colores salen en su mayoría de guías de campo. Ninguna persona experta en micología ha revisado la app. Las fotos las identificó la comunidad de iNaturalist y no todas las ha comprobado una persona experta. Los modelos 3D son orientativos y tampoco los ha revisado nadie experto: los cortes de huevos cerrados son esquemáticos.",
+  "about": "Datos consultados el 23 y el 24 de diciembre de 2026 en las fuentes enlazadas. Los estudios respaldan sobre todo toxicidad, confusiones y distribución; las formas y colores salen en su mayoría de guías de campo. Ninguna persona experta en micología ha revisado la app. Las fotos las identificó la comunidad de iNaturalist y no todas las ha comprobado una persona experta. Los modelos 3D son orientativos y tampoco los ha revisado ninguna persona experta: los cortes de huevos cerrados son esquemáticos.",
   "home": {
     "title": "Confirma en casa con la esporada",
     "optional": "Es opcional. El resultado de arriba ya tiene en cuenta todo lo que se puede ver en el campo y no depende de este paso.",
@@ -116,7 +116,7 @@
     "button": "Ya estoy en casa"
   },
   "keyTraits": {
-    "title": "Rasgos de las {{genus}}",
+    "title": "Rasgos del género {{genus}}",
     "text": "Compruébalos juntos. Que no veas alguno no la descarta: se rompen, se caen o se quedan en la tierra.",
     "missing": "Sin comprobar",
     "of": "{{step}}: {{value}}"

@@ -1,6 +1,6 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { http, HttpResponse } from 'msw';
+import { delay, http, HttpResponse } from 'msw';
 import { expect, it, vi } from 'vitest';
 import type { Candidate, Identification, SessionInput } from '@/api';
 import { renderApp, type AppTestOptions } from '@/test/app';
@@ -136,7 +136,7 @@ it('names the answers that do not fit a deadly species that is still possible', 
   const app = open();
   expect(await screen.findByText('Deadly species still possible')).toBeInTheDocument();
   expect(screen.getByText('Death cap (deadly), not recorded in your region')).toBeInTheDocument();
-  await userEvent.click(screen.getByRole('button', { name: 'gill colour' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Gill colour' }));
   expect(app.session().currentStep).toMatchObject({ id: 'gill' });
 });
 
@@ -221,7 +221,7 @@ it('does not speak of the print while there is something to look at in the field
 
 it('lists the key traits of a possible Amanita, answered or not, and opens their steps', async () => {
   const app = open();
-  const group = (await screen.findByRole('heading', { name: 'Traits of Amanita' })).closest('section')!;
+  const group = (await screen.findByRole('heading', { name: 'Key traits of the genus Amanita' })).closest('section')!;
   expect(within(group).getByRole('button', { name: 'Gill colour White or cream' })).toBeInTheDocument();
   const volva = within(group).getByRole('button', { name: 'Volva Stem base: Not checked' });
   // The fixture has no question about the ring, so there is nothing to open for it.
@@ -242,4 +242,110 @@ it('restarts from the end of the screen', async () => {
   await userEvent.click(await screen.findByRole('button', { name: 'Restart' }));
   expect(app.session()).toMatchObject({ answers: {}, hasPrevious: true });
   expect(app.path()).toBe('/guide');
+});
+
+it('keeps the order and the danger of the API, in words and not only in red', async () => {
+  changeResult({ candidates: [fieldMushroom, { ...deathCap, inRegion: false }] });
+  open();
+  await cardOf('Death cap');
+  const names = screen
+    .getAllByRole('article')
+    .slice(0, 2)
+    .map((card) => within(card).getAllByRole('heading')[0]?.textContent);
+  expect(names).toEqual(['Field mushroom', 'Death cap']);
+  const danger = await cardOf('Death cap');
+  expect(danger.getByText('Deadly')).toBeInTheDocument();
+  expect(danger.getByText(/Our sources do not record it|not record/i)).toBeInTheDocument();
+  expect((await cardOf('Field mushroom')).getByText('Has dangerous lookalikes')).toBeInTheDocument();
+});
+
+it('shows in the data sheet exactly what the API judged, with the answer of the person', async () => {
+  open();
+  const card = await cardOf('Field mushroom');
+  await userEvent.click(card.getByRole('button', { name: 'Species data sheet' }));
+  const row = (await card.findByText('Gill colour')).closest('div')!;
+  expect(row).toHaveTextContent('Does not fit');
+  expect(row).toHaveTextContent('White or cream');
+  expect(row).toHaveTextContent('Typical: pink, dark brown to black');
+});
+
+it('names the shape when a warning sign follows from it and not from an answer of the person', async () => {
+  changeResult({
+    answers: { form: 'pits', under: 'pits' },
+    droppedAnswers: ['under'],
+    mixups: [{ mixupId: 'white-amanita-field-mushroom', stop: ['under'], tests: [] }],
+  });
+  open({ answers: { form: 'pits', under: 'gills' } });
+  const [sign] = await screen.findAllByText(/overall shape/);
+  expect(sign).toBeInTheDocument();
+  expect(screen.queryByText(/underside/)).not.toBeInTheDocument();
+});
+
+it('does not give an old summary while the last answer is being checked', async () => {
+  const app = open();
+  const copy = await screen.findByRole('button', { name: 'Copy a summary for an expert' });
+  server.use(
+    http.post('*/v1/identify', async () => {
+      await delay('infinite');
+    }),
+  );
+  act(() => {
+    app.session().answer('gill', 'pink', { returnTo: 'candidates' });
+  });
+  await waitFor(() => {
+    expect(copy).toBeDisabled();
+  });
+});
+
+async function summaryOf(options: AppTestOptions) {
+  const user = userEvent.setup();
+  open(options);
+  await user.click(await screen.findByRole('button', { name: /^(Copy a summary|Copiar)/ }));
+  return navigator.clipboard.readText();
+}
+
+it('tells an expert what was not seen, what was tested and where', async () => {
+  changeResult({ candidates: [{ ...deathCap, inRegion: false }] });
+  const text = await summaryOf({
+    answers: { ...ANSWERS, base: 'unsure', 't:camp-phal': 'b' },
+    settings: { region: 'europe', latinFirst: true },
+  });
+  expect(text).toContain('Region: Europe');
+  expect(text).toContain('- Stem base: Not sure');
+  expect(text).toContain('- Death cap = Amanita phalloides (deadly), not recorded in your region');
+  expect(text).toContain('Tests done:\n- Slice a young one lengthwise');
+  expect(text).toContain('The result points to: Amanita phalloides (deadly).');
+  expect(text).not.toContain('Tests still to do');
+});
+
+it('does not say in the summary that nothing fits when it is too early to know', async () => {
+  const text = await summaryOf({ answers: { form: 'cap' } });
+  expect(text).toContain('No candidates yet');
+  expect(text).not.toContain('No species in the app fits');
+});
+
+it('offers no print when there is none left, and no second button for someone at home', async () => {
+  const app = open({ answers: FIELD_DONE });
+  await screen.findByRole('button', { name: 'I am home now' });
+  act(() => {
+    app.session().setAtHome(true);
+  });
+  await waitFor(() => {
+    expect(screen.queryByRole('button', { name: 'I am home now' })).not.toBeInTheDocument();
+  });
+  expect(screen.getByRole('heading', { name: 'Confirm at home with a spore print' })).toBeInTheDocument();
+  expect(await screen.findByRole('button', { name: 'Continue with the guide' })).toBeInTheDocument();
+  changeResult({ laterSteps: [] });
+  act(() => {
+    app.session().setAtHome(false);
+    app.session().updateSettings({ noOvernight: true });
+  });
+  await waitFor(() => {
+    expect(screen.queryByRole('heading', { name: 'Confirm at home with a spore print' })).not.toBeInTheDocument();
+  });
+});
+
+it('tells an unclear key trait from one that nobody looked at', async () => {
+  open({ answers: { ...ANSWERS, base: 'unsure' } });
+  expect(await screen.findByRole('button', { name: 'Volva Stem base: Not sure' })).toBeInTheDocument();
 });

@@ -1,8 +1,8 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { createCatalog } from '@/api';
 import { content } from '@/test/fixtures/content';
-import { freshSession } from './state';
-import { loadSession, parseSession, pruneSession, saveSession, STORAGE_VERSION } from './storage';
+import { freshSession, sessionReducer } from './state';
+import { clearSavedSession, loadSession, parseSession, pruneSession, saveSession, STORAGE_VERSION } from './storage';
 
 it.each([null, '', '{', '[]', '"text"', '7', '{"version":1,"answers":[],"history":{},"cursor":7,"settings":"x"}'])(
   'starts afresh from damaged data: %s',
@@ -71,4 +71,34 @@ it('drops answers, steps and regions that the content does not have', () => {
     settings: { region: 'any' },
   });
   expect(Object.keys(pruned.answers)).toHaveLength(3);
+});
+
+it('works without storage, for example in a private window', () => {
+  const blocked = () => {
+    throw new DOMException('blocked', 'SecurityError');
+  };
+  vi.spyOn(Storage.prototype, 'getItem').mockImplementation(blocked);
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked);
+  vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(blocked);
+  expect(loadSession()).toEqual(freshSession());
+  expect(() => {
+    saveSession(freshSession());
+    clearSavedSession();
+  }).not.toThrow();
+});
+
+it('repairs a damaged previous mushroom instead of failing when it is opened', () => {
+  const raw = JSON.stringify({
+    version: STORAGE_VERSION,
+    settings: { units: 'in' },
+    previous: { answers: { form: 'cap', gone: 'x', under: ['gills'] }, history: 'x', tab: 'nowhere', region: 'moon' },
+  });
+  const restored = sessionReducer(parseSession(raw), { type: 'restored', tab: 'guide' });
+  expect(pruneSession(restored, createCatalog(content))).toMatchObject({
+    answers: { form: 'cap' },
+    history: [],
+    cursor: { kind: 'next' },
+    settings: { region: 'any', units: 'in' },
+    previous: null,
+  });
 });
