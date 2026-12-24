@@ -1,0 +1,23 @@
+{
+  "language": "Language",
+  "languages": {
+    "es": "Español",
+    "en": "English"
+  },
+  "region": "Region",
+  "units": "Units",
+  "unit": {
+    "cm": "Centimetres",
+    "in": "Inches"
+  },
+  "noOvernightHelp": "It takes one night",
+  "keepsStep": "The step you have open does not change. Settings count from the next one on.",
+  "switch": {
+    "latinFirst": "Latin names first",
+    "askEverything": "Ask every question",
+    "noKnife": "I have no knife",
+    "noOvernight": "I cannot wait for a spore print"
+  },
+  "atHome": "I am home with this mushroom",
+  "atHomeHelp": "Adds the spore print steps, which take one night"
+}

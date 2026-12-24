@@ -1,0 +1,10 @@
+.fullHeight {
+  height: calc(100dvh - 12px);
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.fullBody {
+  flex: 1;
+}

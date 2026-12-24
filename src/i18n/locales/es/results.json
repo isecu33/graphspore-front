@@ -1,0 +1,20 @@
+{
+  "notInRegion": "no citada en tu zona",
+  "withDanger": "{{name}} ({{danger}})",
+  "withRegion": "{{name}}, {{region}}",
+  "sourceLanguage": {
+    "en": "en inglés",
+    "es": "en español",
+    "other": "en otro idioma"
+  },
+  "sourceTitle": "{{title}} ({{language}})",
+  "loadError": "No se han podido cargar estos datos. No decidas nada con lo que falta.",
+  "updating": "Comprobando tus respuestas",
+  "continueGuide": "Continuar con la guía",
+  "trait": {
+    "volva": "Volva",
+    "ring": "Anillo",
+    "patches": "Placas sueltas en el sombrero",
+    "gillColour": "Color de las láminas"
+  }
+}

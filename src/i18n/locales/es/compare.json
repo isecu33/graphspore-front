@@ -1,0 +1,23 @@
+{
+  "open": "Comparar ejemplos",
+  "openAt": "Ver ejemplos de: {{choice}}",
+  "view": {
+    "label": "Forma de comparar",
+    "single": "Una a una",
+    "side": "Lado a lado"
+  },
+  "yourAnswer": "Tu respuesta",
+  "shades": "Tonos que cuentan como {{choice}}",
+  "showModel": "Ver el modelo 3D",
+  "hideModel": "Ocultar el modelo 3D",
+  "showPhotos": "Ver las fotos",
+  "tellFrom": "Cómo distinguirla de: {{choice}}",
+  "tellApart": "{{first}} frente a {{second}}",
+  "compareWith": "Ver lado a lado",
+  "compareWithNamed": "Ver lado a lado con: {{choice}}",
+  "choose": "Elegir esta",
+  "keep": "Seguir con esta",
+  "chooseNamed": "Elegir esta: {{choice}}",
+  "pick": "Elige las que quieras ver juntas",
+  "pickMore": "Elige al menos dos para compararlas."
+}

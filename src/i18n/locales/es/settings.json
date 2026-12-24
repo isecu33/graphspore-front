@@ -1,0 +1,23 @@
+{
+  "language": "Idioma",
+  "languages": {
+    "es": "Español",
+    "en": "English"
+  },
+  "region": "Zona",
+  "units": "Medidas",
+  "unit": {
+    "cm": "Centímetros",
+    "in": "Pulgadas"
+  },
+  "noOvernightHelp": "Tarda una noche",
+  "keepsStep": "El paso que tienes abierto no cambia. Los ajustes cuentan a partir del siguiente.",
+  "switch": {
+    "latinFirst": "Nombres en latín primero",
+    "askEverything": "Hacer todas las preguntas",
+    "noKnife": "No tengo navaja",
+    "noOvernight": "No puedo esperar a la esporada"
+  },
+  "atHome": "Ya estoy en casa con esta seta",
+  "atHomeHelp": "Añade los pasos de la esporada, que tarda una noche"
+}

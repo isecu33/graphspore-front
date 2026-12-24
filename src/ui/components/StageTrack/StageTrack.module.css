@@ -1,0 +1,35 @@
+.root {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--gs-touch);
+}
+
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mantine-color-default-border);
+
+  &[data-done] {
+    background: var(--mantine-color-accent-filled);
+  }
+
+  &[data-current] {
+    width: 20px;
+    height: 20px;
+    background: var(--mantine-color-body);
+    border: 6px solid var(--mantine-color-accent-filled);
+  }
+}
+
+.line {
+  flex: 1;
+  height: 2px;
+  background: var(--mantine-color-default-border);
+
+  &[data-done] {
+    background: var(--mantine-color-accent-filled);
+  }
+}

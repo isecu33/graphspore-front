@@ -1,0 +1,26 @@
+# GraphSpore app architecture
+
+This repository only shows things and collects answers. Every decision about mushrooms comes from the API in the `graphspore` repository. React, TypeScript, Vite, and one component library: **Mantine**.
+
+| Folder | Holds | May import |
+| --- | --- | --- |
+| `src/ui` | The design system: `theme.ts` and components. Knows nothing about mushrooms, the API or translations; all text arrives as props | Mantine |
+| `src/lib/models3d` | The three.js model engine and specs, loaded on demand | three |
+| `src/api` | Types generated from `openapi.json`, the client, and one query hook per endpoint | |
+| `src/i18n` | i18next setup and `locales/<lang>/*.json` for interface texts. Mushroom texts come from the API | |
+| `src/features/<name>` | Screens: `start`, `guide`, `graph`, `candidates`, `settings`, plus `session` (answers kept on the phone), `compare` (examples of every choice of a step), `media` (photos and 3D by media key), `results` (what graph and candidates share about species) and `emergency` (what to do when someone has eaten it) | `ui`, `api`, `i18n`, other features only through their `index.ts`. Only `media` imports `lib/models3d` |
+| `src/app` | Router, providers, shell | all |
+
+## Component rules
+1. Use the Mantine component when there is one, styled only through `src/ui/theme.ts` (tokens, `variants`, default props). No one-off colours, radii or font sizes in features.
+2. Only when Mantine has nothing suitable, create a component in `src/ui/components/<Name>/` with this shape: `<Name>.tsx`, `<Name>.module.css`, `<Name>.test.tsx`, `index.ts`. Build it with Mantine's `factory` and `useStyles`, so that it accepts `classNames`, `styles`, `variant`, style props and a `ref` like any Mantine component, and can be the base of others.
+3. Features never write raw `<button>`, `<input>`, `<select>`, `<dialog>` or `<a>`. ESLint enforces it.
+4. No visible text in code: everything goes through `t()`. `npm run i18n:check` fails on a missing, unused or different key set between languages.
+
+## One mushroom at a time
+`session/state.ts` keeps everything about a mushroom in `Mushroom`: answers, drafts, actions, path, place and `atHome`. Restarting or starting an example moves it whole to `previous`, so nothing is asked first: `UndoNotice` and the start screen give it back. Settings stay. A new field about the mushroom goes in `Mushroom`, so that it restarts with it.
+
+The spore print never holds a result back. When the field is done the API says `end` and lists the print in `laterSteps`; the candidates then show `HomeCheck`, whose button sets `atHome`. Steps of the stage `print` never count as missing.
+
+## Look
+Phone first, one column up to 480px, readable at 360px. Geist font. Violet accent (#5B3DF5 light, #A797FF dark), neutral grey surfaces, large radii. Red means danger and nothing else. Light and dark follow the phone.

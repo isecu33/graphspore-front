@@ -1,0 +1,8 @@
+dist
+coverage
+package-lock.json
+openapi.json
+src/api/schema.d.ts
+src/lib/models3d/engine/*.js
+docs
+*.md

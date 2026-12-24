@@ -1,0 +1,30 @@
+{
+  "back": "Previous step",
+  "backWithoutSaving": "Go back without saving",
+  "continue": "Continue",
+  "saveAndGoBack": "Save and go back",
+  "seeCandidates": "See candidates",
+  "action": {
+    "expected": "How it should look",
+    "mistake": "Common mistake",
+    "why": "Why, and sources"
+  },
+  "emergency": "Has anyone eaten this mushroom? Do not wait for symptoms.",
+  "question": "Which looks most like yours?",
+  "unsureHint": "We will not rule out any species because of this",
+  "tip": {
+    "title": "A trick to avoid mix-ups",
+    "caution": "Watch out:"
+  },
+  "test": {
+    "compares": "Species it compares: {{first}} · {{second}}",
+    "progress": "Test {{number}} of {{max}} at most",
+    "repeats": "Each test compares different species, even if it looks like one you have already done.",
+    "overnightStage": "{{stage}}, with a spore print",
+    "weak": "This test is only a clue. It is not enough to rule out a dangerous species."
+  },
+  "preview": {
+    "loading": "Checking for warnings",
+    "error": "We could not check for warnings about this answer. Your choice is kept."
+  }
+}

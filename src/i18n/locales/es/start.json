@@ -1,0 +1,13 @@
+{
+  "heading": "¿Has visto una seta? Vamos paso a paso.",
+  "intro": "Te guío desde que la ves en el suelo hasta que la enseñas a una persona experta. En cada paso eliges lo que más se parece a lo que tienes delante.",
+  "warning": {
+    "title": "Esta app no dice qué se puede comer",
+    "text": "Conoce {{count}} especies entre miles y puede equivocarse. Una persona experta tiene que ver la seta entera."
+  },
+  "region": "¿Dónde estás?",
+  "begin": "Tengo una seta delante",
+  "resume": "Continuar",
+  "practice": "Practicar con un ejemplo",
+  "previous": "Volver a la seta anterior"
+}

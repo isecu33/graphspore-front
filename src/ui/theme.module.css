@@ -1,0 +1,194 @@
+/* Adjustments that Mantine theme tokens cannot express. Attached to components in theme.ts, never used directly. */
+
+.button {
+  /* A flex box centres the label for buttons and links alike, whatever their height. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  line-height: 1.2;
+  height: auto;
+  min-height: max(var(--button-height), var(--gs-touch));
+  padding-block: 8px;
+
+  &[data-variant='filled'] {
+    font-weight: 600;
+  }
+
+  &[data-block] {
+    display: flex;
+  }
+}
+
+/* Labels wrap at 360px wide instead of being cut. */
+.buttonLabel {
+  white-space: normal;
+  height: auto;
+  overflow: visible;
+}
+
+.actionIcon {
+  &[data-variant='default'] {
+    border-color: transparent;
+  }
+}
+
+.surface {
+  background-color: var(--mantine-color-default);
+}
+
+.alert {
+  &[data-variant='default'] {
+    border-color: transparent;
+  }
+}
+
+.alertTitle {
+  font-size: var(--mantine-font-size-md);
+  color: var(--mantine-color-text);
+  text-wrap: balance;
+}
+
+.alertMessage {
+  font-size: var(--mantine-font-size-md);
+  text-overflow: clip;
+}
+
+.alert[data-variant='light'] .alertTitle {
+  color: var(--mantine-color-danger-text);
+}
+
+.alert[data-variant='filled'] .alertTitle {
+  color: inherit;
+  font-size: var(--mantine-h2-font-size);
+}
+
+.badge {
+  text-transform: none;
+  font-weight: 600;
+  letter-spacing: 0;
+  height: auto;
+  min-height: 26px;
+  white-space: normal;
+}
+
+.accordionItem {
+  border-color: var(--mantine-color-default-border);
+
+  &:last-of-type {
+    border-bottom: 0;
+  }
+}
+
+.accordionControl {
+  padding-inline: 0;
+  min-height: var(--gs-touch);
+  font-weight: 500;
+
+  /* It has no side padding, so a background would touch the text. */
+  &:hover {
+    background-color: transparent;
+  }
+}
+
+.accordionContent {
+  padding-inline: 0;
+}
+
+.segmented {
+  background-color: var(--mantine-color-default);
+  justify-self: start;
+  align-self: flex-start;
+}
+
+.segmentedLabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--gs-touch);
+  padding: 8px 18px;
+  color: var(--mantine-color-text);
+
+  &[data-active] {
+    color: var(--mantine-color-body);
+  }
+}
+
+.segmentedIndicator {
+  background-color: var(--mantine-color-text);
+  box-shadow: none;
+}
+
+.input {
+  background-color: var(--mantine-color-default);
+  border-color: var(--mantine-color-default-border);
+  font-size: var(--mantine-font-size-md);
+}
+
+.groupLabel {
+  color: var(--mantine-color-dimmed);
+  font-weight: 400;
+  font-size: var(--mantine-font-size-md);
+  margin-bottom: var(--mantine-spacing-xs);
+}
+
+.switchBody {
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  padding-block: 4px;
+}
+
+.switchLabel {
+  flex: 1;
+}
+
+.sheetInner {
+  justify-content: center;
+}
+
+.sheet {
+  background-color: var(--mantine-color-body);
+  height: auto;
+  max-width: var(--gs-column);
+  max-height: 88dvh;
+  border-radius: 28px 28px 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.sheetHeader {
+  align-items: flex-start;
+}
+
+.sheetTitle {
+  font-size: var(--mantine-h2-font-size);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.carouselControl {
+  background-color: var(--gs-media-scrim);
+  border-color: transparent;
+  color: var(--gs-on-media);
+  opacity: 1;
+
+  &[data-inactive] {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.carouselIndicator {
+  width: 8px;
+  height: 8px;
+  transition: width 150ms ease;
+
+  &[data-active] {
+    width: 20px;
+  }
+}
+
+.close {
+  min-width: var(--gs-touch);
+  min-height: var(--gs-touch);
+}

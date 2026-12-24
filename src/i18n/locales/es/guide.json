@@ -1,0 +1,30 @@
+{
+  "back": "Paso anterior",
+  "backWithoutSaving": "Volver sin guardar",
+  "continue": "Continuar",
+  "saveAndGoBack": "Guardar y volver",
+  "seeCandidates": "Ver candidatas",
+  "action": {
+    "expected": "Así sabes que vas bien",
+    "mistake": "Error típico",
+    "why": "Por qué y fuentes"
+  },
+  "emergency": "¿Alguien ha comido de esta seta? No esperes a tener síntomas.",
+  "question": "¿Cuál se parece más a la tuya?",
+  "unsureHint": "No descartaremos ninguna especie por esto",
+  "tip": {
+    "title": "Truco para no confundirte",
+    "caution": "Ojo:"
+  },
+  "test": {
+    "compares": "Especies que compara: {{first}} · {{second}}",
+    "progress": "Prueba {{number}} de {{max}} como mucho",
+    "repeats": "Cada prueba compara especies distintas, aunque se parezca a otra que ya has hecho.",
+    "overnightStage": "{{stage}}, con esporada",
+    "weak": "Esta prueba es solo una pista. No basta para descartar una especie peligrosa."
+  },
+  "preview": {
+    "loading": "Comprobando si hay avisos",
+    "error": "No se ha podido comprobar si hay avisos sobre esta respuesta. Tu elección se conserva."
+  }
+}

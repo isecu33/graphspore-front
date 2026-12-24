@@ -1,0 +1,41 @@
+{
+  "mode": {
+    "label": "Tipo de imagen",
+    "photo": "Fotos",
+    "3d": "3D"
+  },
+  "photoCount_one": "{{count}} foto",
+  "photoCount_other": "{{count}} fotos",
+  "previous": "Imagen anterior",
+  "next": "Imagen siguiente",
+  "goTo": "Ir a la imagen {{number}}",
+  "angle": {
+    "top": "Desde arriba",
+    "side": "De lado",
+    "underside": "Por debajo",
+    "base": "La base",
+    "section": "Cortada",
+    "young": "Joven",
+    "habitat": "En su sitio",
+    "detail": "Detalle"
+  },
+  "backgroundDarkened": "fondo oscurecido",
+  "photoError": "No se ha podido cargar esta foto.",
+  "loadError": "No se han podido cargar las imágenes.",
+  "modelError": "No se ha podido cargar el modelo 3D.",
+  "modelShort": "Modelo 3D",
+  "stageCredits": "{{photos}}. Autores y licencias",
+  "model": "Modelo 3D orientativo",
+  "modelOf": "Modelo 3D orientativo: {{description}}",
+  "modelPress": "Modelo 3D. La mancha azul es solo un ejemplo.",
+  "cutOpen": "Cortar",
+  "cutClose": "Cerrar el corte",
+  "credits": {
+    "title": "Fotos y licencias",
+    "text": "Fotos reales de iNaturalist, identificadas por su comunidad. Solo se ha cambiado el tamaño y, donde se indica, se ha oscurecido el fondo. La seta conserva sus colores. Las versiones editadas de fotos CC BY-SA mantienen esa licencia."
+  },
+  "enlarge": "Ampliar la foto: {{photo}}",
+  "position": "Foto {{number}} de {{total}}",
+  "zoomIn": "Acercar",
+  "zoomOut": "Alejar"
+}

@@ -1,0 +1,70 @@
+{
+  "appName": "GraphSpore",
+  "loading": "Loading",
+  "retry": "Try again",
+  "close": "Close",
+  "sources": "Sources",
+  "nav": {
+    "label": "Main sections",
+    "guide": "Guide",
+    "graph": "Graph",
+    "candidates": "Candidates"
+  },
+  "header": {
+    "settings": "Settings",
+    "openGraph": "Open the decision graph",
+    "openGraphStage": "Open the decision graph. Current stage: {{stage}}"
+  },
+  "connection": {
+    "title": "No connection to the guide",
+    "bannerTitle": "Your answers could not be checked",
+    "offline": "The guide needs the internet to check your answers. They are saved on this phone. Find some coverage and try again.",
+    "server": "The guide is not answering right now. Your answers are saved on this phone. Try again in a moment.",
+    "request": "The guide did not understand this request. Your answers are saved on this phone. Update the app and try again.",
+    "noDecision": "Until then, do not decide anything about this mushroom."
+  },
+  "crash": {
+    "title": "Something went wrong in the app",
+    "text": "Your answers are saved on this phone. Reload to continue. If it fails again, start over.",
+    "reload": "Reload",
+    "startOver": "Delete my answers and start over"
+  },
+  "choice": {
+    "unsure": "Not sure",
+    "none": "None of these fits"
+  },
+  "danger": {
+    "deadly": "Deadly",
+    "poison": "Poisonous",
+    "bitter": "Inedible, very bitter",
+    "care": "Has dangerous lookalikes"
+  },
+  "mixupDanger": {
+    "critical": "Can kill",
+    "serious": "Serious poisoning",
+    "moderate": "Makes you ill",
+    "low": "Unpleasant, not dangerous"
+  },
+  "emergency": {
+    "open": "Someone has already eaten it",
+    "title": "Already eaten",
+    "text": "Call the emergency number of the place where you are now, or its poison centre, even without symptoms. Keep any leftovers.",
+    "call": "Call {{phone}}",
+    "callName": "Call {{phone}}, {{name}}, {{place}}",
+    "otherPlaces": "Numbers for other places",
+    "missing": "We do not have a number for your region. Call the emergency number of the place where you are."
+  },
+  "source": "Source",
+  "notRuledOut": "Not ruled out yet: {{possible}} of {{total}}",
+  "dropped": {
+    "title": "Some answers no longer count",
+    "text": "They do not apply to the mushroom you describe now: {{steps}}. If you change that description back, they return.",
+    "close": "Close this notice"
+  },
+  "restart": {
+    "button": "Restart",
+    "doneTitle": "You are starting with another mushroom",
+    "doneText": "The previous one is still saved. You can also go back to it from the start screen.",
+    "undo": "Undo"
+  }
+}

@@ -1,0 +1,51 @@
+.root {
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 12px;
+  padding-block: 10px;
+  line-height: 1.3;
+
+  & + & {
+    border-top: 1px solid var(--mantine-color-default-border);
+  }
+}
+
+.label {
+  font-size: var(--mantine-font-size-sm);
+  color: var(--mantine-color-dimmed);
+}
+
+.state {
+  display: block;
+  font-weight: 600;
+
+  [data-state='match'] & {
+    color: var(--mantine-color-accent-text);
+  }
+
+  [data-state='conflict'] & {
+    color: var(--mantine-color-text);
+  }
+}
+
+.details {
+  margin: 0;
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+
+.value {
+  [data-state] & {
+    font-weight: 600;
+  }
+}
+
+.note {
+  font-size: var(--mantine-font-size-sm);
+  color: var(--mantine-color-dimmed);
+}

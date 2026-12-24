@@ -1,0 +1,54 @@
+{
+  "title": "Tu recorrido",
+  "help": {
+    "steps": "Toca un paso para volver a mirarlo.",
+    "branches": "Las ramas de puntos muestran adónde llevaría otra respuesta.",
+    "empty": "Aquí se irá dibujando cada decisión que tomes."
+  },
+  "recheck": {
+    "title": "Revisa primero",
+    "unsureOnKeyStep": "Respondiste «No lo sé» en un paso clave",
+    "conflictsWithLead": "No encaja con la primera candidata",
+    "conflictsWithLeadSpecies": "No encaja con: {{name}}",
+    "mistakeWouldHideDanger": "Un error aquí escondería una especie mortal",
+    "mistakeWouldHideDangerSpecies": "Un error aquí escondería: {{name}}",
+    "unsureOnKeyStepSpecies": "Respondiste «No lo sé» en un paso clave para distinguir: {{name}}"
+  },
+  "conflictsWith": "No encaja con {{name}}",
+  "ifItWere": "Si fuera: {{answer}}",
+  "wouldBringIn": "aparecería {{name}}",
+  "wouldBringInMore_one": "aparecerían {{name}} y {{count}} especie peligrosa más",
+  "wouldBringInMore_other": "aparecerían {{name}} y {{count}} especies peligrosas más",
+  "wouldLeadTo": "la primera candidata sería {{name}}",
+  "noCandidateLeft": "no quedaría ninguna candidata",
+  "moreBranches_one": "Ver {{count}} rama más",
+  "moreBranches_other": "Ver {{count}} ramas más",
+  "candidates": {
+    "label": "Candidatas",
+    "help": "Toca una candidata para marcar las respuestas que no encajan con ella. Las líneas más gruesas encajan mejor."
+  },
+  "empty": {
+    "none": {
+      "title": "No queda ninguna candidata",
+      "text": "Con estas respuestas no encaja ninguna especie de la app. Eso no la hace inofensiva. Revisa los pasos en los que dudaste."
+    },
+    "tooFew": {
+      "title": "Aún no hay candidatas",
+      "text": "Aparecerán aquí cuando hayas contestado al menos tres preguntas."
+    }
+  },
+  "whatIf": "¿Y si fuera «{{answer}}»?",
+  "yourAnswer": "Tu respuesta",
+  "otherAnswer": "La otra respuesta",
+  "lead": {
+    "now": "Ahora la primera candidata es {{name}}.",
+    "other": "Con esa respuesta sería {{name}}.",
+    "same": "Con esa respuesta no cambiaría la primera candidata.",
+    "none": "Con esa respuesta no quedaría ninguna candidata."
+  },
+  "newDangers": "Aparecerían especies peligrosas",
+  "dropped": "Al cambiar esta respuesta, estas otras dejan de aplicarse",
+  "lookAgain": "Volver a mirar este paso",
+  "changeAnswer": "Cambiar mi respuesta a esta",
+  "changeUnchecked": "No se ha podido comprobar qué cambiaría"
+}

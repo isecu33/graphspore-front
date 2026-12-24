@@ -1,0 +1,11 @@
+.root {
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--choice-columns), minmax(0, 1fr));
+  gap: 10px;
+  /* A detail that takes a whole row under a choice leaves no hole beside it. */
+  grid-auto-flow: row dense;
+}

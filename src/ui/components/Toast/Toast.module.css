@@ -1,0 +1,46 @@
+/* Above the navigation and the actions of a screen, in the same column as the app. */
+.place {
+  position: fixed;
+  z-index: 150;
+  inset: auto 0 calc(144px + env(safe-area-inset-bottom));
+  max-width: var(--gs-column);
+  margin-inline: auto;
+  padding-inline: 16px;
+  pointer-events: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: toast-in 200ms ease-out;
+  }
+}
+
+.root {
+  pointer-events: auto;
+  align-items: flex-start;
+  padding: var(--mantine-spacing-md);
+  padding-inline-start: var(--mantine-spacing-lg);
+  border-radius: var(--mantine-radius-lg);
+  color: var(--mantine-color-text);
+
+  /* The coloured line on the left does not follow the round corners. */
+  &::before {
+    display: none;
+  }
+}
+
+.title {
+  font-weight: 600;
+}
+
+.close {
+  flex: none;
+  width: var(--gs-touch);
+  height: var(--gs-touch);
+  margin: -8px;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

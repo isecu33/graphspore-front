@@ -1,0 +1,28 @@
+.root {
+  position: relative;
+  height: var(--zoom-height);
+  overflow: hidden;
+  border-radius: var(--mantine-radius-xl);
+  background: var(--mantine-color-default);
+}
+
+.scroller {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.image {
+  display: block;
+  width: calc(100% * var(--zoom));
+  height: calc(100% * var(--zoom));
+  object-fit: contain;
+}
+
+.controls {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 8px;
+}

@@ -1,0 +1,41 @@
+{
+  "mode": {
+    "label": "Picture type",
+    "photo": "Photos",
+    "3d": "3D"
+  },
+  "photoCount_one": "{{count}} photo",
+  "photoCount_other": "{{count}} photos",
+  "previous": "Previous picture",
+  "next": "Next picture",
+  "goTo": "Go to picture {{number}}",
+  "angle": {
+    "top": "From above",
+    "side": "From the side",
+    "underside": "Underneath",
+    "base": "The base",
+    "section": "Cut open",
+    "young": "Young",
+    "habitat": "Where it grows",
+    "detail": "Detail"
+  },
+  "backgroundDarkened": "background darkened",
+  "photoError": "This photo could not be loaded.",
+  "loadError": "The pictures could not be loaded.",
+  "modelError": "The 3D model could not be loaded.",
+  "modelShort": "3D model",
+  "stageCredits": "{{photos}}. Authors and licences",
+  "model": "3D model, for guidance",
+  "modelOf": "3D model, for guidance: {{description}}",
+  "modelPress": "3D model. The blue mark is only an example.",
+  "cutOpen": "Cut open",
+  "cutClose": "Close the cut",
+  "credits": {
+    "title": "Photos and licences",
+    "text": "Real photos from iNaturalist, identified by its community. Only the size was changed and, where noted, the background darkened. The mushroom keeps its own colours. Edited versions of CC BY-SA photos stay under that licence."
+  },
+  "enlarge": "Enlarge the photo: {{photo}}",
+  "position": "Photo {{number}} of {{total}}",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out"
+}

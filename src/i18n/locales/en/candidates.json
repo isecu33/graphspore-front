@@ -1,0 +1,124 @@
+{
+  "title_one": "One candidate to take to an expert",
+  "title_other": "{{count}} candidates to take to an expert",
+  "doNotEat": {
+    "title": "Do not eat it",
+    "text": "What you see here are candidates, not an identification. The app knows {{count}} kinds out of many thousands, so yours may not be here."
+  },
+  "unfinished": "There are steps left. This will change as you go on.",
+  "order": "When several fit about equally, the more dangerous one comes first.",
+  "empty": {
+    "none": {
+      "title": "No good match in this app",
+      "text": "That does not make it harmless. Recheck your answers in the graph or take it to an expert."
+    },
+    "tooFew": {
+      "title": "No candidates yet",
+      "text": "Answer at least three questions and they will appear here."
+    }
+  },
+  "notInRegion": "Our sources do not record it in your region. Species spread, so it is not excluded.",
+  "pictures": "Photos and 3D model",
+  "fit": {
+    "count": "{{label}}: {{count}}.",
+    "fits": "Fits",
+    "possible": "Possible, not typical",
+    "weakSupport": "Matches, but is not enough to rule others out",
+    "conflicts": "Does not fit",
+    "unchecked": "Not checked"
+  },
+  "sheet": {
+    "title": "Species data sheet",
+    "synonyms": "Also called: {{names}}",
+    "determined": "What you determined",
+    "typical": "Typical: {{values}}",
+    "alsoPossible": "Can also be: {{values}}",
+    "withoutData": "Our sources give no data for: {{names}}.",
+    "unchecked": "Not checked yet ({{count}})",
+    "variations": "How it can vary",
+    "description": "What the species is like",
+    "papers": "Papers"
+  },
+  "part": {
+    "cap": "Cap",
+    "under": "Underneath",
+    "stem": "Stem",
+    "flesh": "Flesh",
+    "smell": "Smell",
+    "spores": "Spore print",
+    "where": "Where",
+    "season": "When"
+  },
+  "mixup": {
+    "title": "Dangerous mix-ups",
+    "mistakenFor": "is mistaken for",
+    "stop": "Stop: it matches your answer on {{steps}}.",
+    "howToTell": "How to tell them apart",
+    "warningSign": "Warning sign: {{sign}}",
+    "needsExpertCheck": "This entry still needs an expert check.",
+    "more_one": "{{count}} more mix-up",
+    "more_other": "{{count}} more mix-ups"
+  },
+  "evidence": {
+    "confusion": "A paper reports this confusion.",
+    "dangerOnly": "Papers support the danger, not the confusion.",
+    "none": "No paper was found for this mix-up."
+  },
+  "test": {
+    "pending": "Test still to do, to tell {{first}} from {{second}}: {{test}}",
+    "pointsToDanger": "The result points to a dangerous species: {{name}}.",
+    "pointsTo": "The result points to: {{name}}. One test does not confirm it, so repeat it.",
+    "weakClue": "The result is a clue towards {{name}}, but not enough to rule out the others.",
+    "undecided": "This test gave no clear result, so no species is ruled out.",
+    "repeat": "Repeat the test",
+    "repeatNamed": "Repeat the test: {{test}}",
+    "atHome": "Optional test with a spore print, at home, to tell {{first}} from {{second}}: {{test}}"
+  },
+  "stillPossible": {
+    "title": "Deadly species still possible",
+    "noConflicts": "None of your answers rules it out.",
+    "conflicts": "Does not fit:",
+    "more_one": "{{count}} more deadly species still possible",
+    "more_other": "{{count}} more deadly species still possible"
+  },
+  "mistakes": "Mistakes you could be making",
+  "otherSimilar_one": "Other similar species ({{count}} comparison)",
+  "otherSimilar_other": "Other similar species ({{count}} comparisons)",
+  "videos": {
+    "title": "Videos to practise with",
+    "text": "Chosen by their titles. We could not check what they say, so do not use them to decide."
+  },
+  "summary": {
+    "copy": "Copy a summary for an expert",
+    "copied": "Copied",
+    "copyByHand": "Copying was blocked. Select the text and copy it by hand.",
+    "title": "Unidentified mushroom, please help",
+    "region": "Region: {{region}}",
+    "answers": "What I saw:",
+    "candidates": "App candidates, unconfirmed:",
+    "noCandidates": "No species in the app fits",
+    "stillPossible": "Deadly species still possible:",
+    "stops": "Warning signs that match:",
+    "stop": "{{names}}: matches on {{steps}}",
+    "results": "Tests done:",
+    "pending": "Tests still to do:",
+    "test": "{{test}} (to tell {{first}} from {{second}})",
+    "warnings": "Warnings from the app:",
+    "pointsTo": "The result points to: {{name}}.",
+    "atHome": "Can be confirmed at home with a spore print:"
+  },
+  "about": "Facts were checked on 23 and 24 December 2026 against the linked sources. Papers mostly support toxicity, confusion and range; shapes and colours come mostly from field guides. No mycologist has reviewed the app. Photos were identified by the iNaturalist community and not all were checked by an expert. The 3D models are for guidance and no mycologist has reviewed them either: the cut closed eggs are schematic.",
+  "home": {
+    "title": "Confirm at home with a spore print",
+    "optional": "This is optional. The result above already counts everything that can be seen in the field and does not depend on this step.",
+    "take": "Take one whole specimen, with its complete base, in paper and away from food. A spore print takes one night.",
+    "steps": "What it can check: {{steps}}.",
+    "button": "I am home now"
+  },
+  "keyTraits": {
+    "title": "Traits of {{genus}}",
+    "text": "Check them together. Not seeing one does not rule it out: they break, fall off or stay in the ground.",
+    "missing": "Not checked",
+    "of": "{{step}}: {{value}}"
+  }
+}

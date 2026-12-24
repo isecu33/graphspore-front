@@ -1,0 +1,124 @@
+{
+  "title_one": "Una candidata para llevar a una persona experta",
+  "title_other": "{{count}} candidatas para llevar a una persona experta",
+  "doNotEat": {
+    "title": "No te la comas",
+    "text": "Lo que ves aquí son candidatas, no una identificación. La app conoce {{count}} tipos entre muchos miles, así que la tuya puede no estar aquí."
+  },
+  "unfinished": "Todavía faltan pasos. Esto cambiará según avances.",
+  "order": "Si varias encajan parecido, la más peligrosa va primero.",
+  "empty": {
+    "none": {
+      "title": "Nada encaja bien en esta app",
+      "text": "Eso no la hace inofensiva. Revisa tus respuestas en el grafo o llévala a una persona experta."
+    },
+    "tooFew": {
+      "title": "Aún no hay candidatas",
+      "text": "Contesta al menos tres preguntas y aparecerán aquí."
+    }
+  },
+  "notInRegion": "Nuestras fuentes no la citan en tu zona, pero las especies se extienden y no queda excluida.",
+  "pictures": "Fotos y modelo 3D",
+  "fit": {
+    "count": "{{label}}: {{count}}.",
+    "fits": "Encaja",
+    "possible": "Posible, no típico",
+    "weakSupport": "Coincide, pero no basta para descartar a otras",
+    "conflicts": "No encaja",
+    "unchecked": "Sin comprobar"
+  },
+  "sheet": {
+    "title": "Ficha de la especie",
+    "synonyms": "También llamada: {{names}}",
+    "determined": "Lo que has determinado",
+    "typical": "Típico: {{values}}",
+    "alsoPossible": "También puede ser: {{values}}",
+    "withoutData": "Nuestras fuentes no dan datos sobre: {{names}}.",
+    "unchecked": "Sin comprobar todavía ({{count}})",
+    "variations": "Cambios posibles",
+    "description": "Cómo es la especie",
+    "papers": "Estudios"
+  },
+  "part": {
+    "cap": "Sombrero",
+    "under": "Debajo",
+    "stem": "Pie",
+    "flesh": "Carne",
+    "smell": "Olor",
+    "spores": "Esporada",
+    "where": "Dónde",
+    "season": "Cuándo"
+  },
+  "mixup": {
+    "title": "Confusiones peligrosas",
+    "mistakenFor": "se confunde con",
+    "stop": "Alto: coincide con tu respuesta en {{steps}}.",
+    "howToTell": "Cómo distinguirlas",
+    "warningSign": "Señal de peligro: {{sign}}",
+    "needsExpertCheck": "Falta que lo revise una persona experta.",
+    "more_one": "{{count}} confusión más",
+    "more_other": "{{count}} confusiones más"
+  },
+  "evidence": {
+    "confusion": "Un estudio recoge esta confusión.",
+    "dangerOnly": "Los estudios respaldan el peligro, no la confusión.",
+    "none": "No hemos encontrado ningún estudio sobre esta confusión."
+  },
+  "test": {
+    "pending": "Prueba pendiente para distinguir {{first}} de {{second}}: {{test}}",
+    "pointsToDanger": "El resultado apunta a una especie peligrosa: {{name}}.",
+    "pointsTo": "El resultado apunta a: {{name}}. Una sola prueba no lo confirma, así que repítela.",
+    "weakClue": "El resultado es una pista hacia {{name}}, pero no basta para descartar a las demás.",
+    "undecided": "Esta prueba no ha dado un resultado claro, así que no se descarta ninguna especie.",
+    "repeat": "Repetir la prueba",
+    "repeatNamed": "Repetir la prueba: {{test}}",
+    "atHome": "Prueba opcional con esporada, en casa, para distinguir {{first}} de {{second}}: {{test}}"
+  },
+  "stillPossible": {
+    "title": "Mortales que siguen siendo posibles",
+    "noConflicts": "Ninguna de tus respuestas la descarta.",
+    "conflicts": "No encaja con:",
+    "more_one": "{{count}} especie mortal más sigue siendo posible",
+    "more_other": "{{count}} especies mortales más siguen siendo posibles"
+  },
+  "mistakes": "Errores que podrías estar cometiendo",
+  "otherSimilar_one": "Otras especies parecidas ({{count}} comparación)",
+  "otherSimilar_other": "Otras especies parecidas ({{count}} comparaciones)",
+  "videos": {
+    "title": "Vídeos para practicar",
+    "text": "Elegidos por su título. No hemos podido comprobar lo que dicen, así que no los uses para decidir."
+  },
+  "summary": {
+    "copy": "Copiar resumen para una persona experta",
+    "copied": "Copiado",
+    "copyByHand": "No se ha podido copiar. Selecciona el texto y cópialo a mano.",
+    "title": "Seta sin identificar, ¿me ayudas?",
+    "region": "Zona: {{region}}",
+    "answers": "Lo que he visto:",
+    "candidates": "Candidatas de la app, sin confirmar:",
+    "noCandidates": "Ninguna especie de la app encaja",
+    "stillPossible": "Mortales que siguen siendo posibles:",
+    "stops": "Señales de peligro que coinciden:",
+    "stop": "{{names}}: coincide en {{steps}}",
+    "results": "Pruebas hechas:",
+    "pending": "Pruebas pendientes:",
+    "test": "{{test}} (para distinguir {{first}} de {{second}})",
+    "warnings": "Avisos de la app:",
+    "pointsTo": "El resultado apunta a: {{name}}.",
+    "atHome": "Se puede confirmar en casa con la esporada:"
+  },
+  "about": "Datos consultados el 23 y el 24 de diciembre de 2026 en las fuentes enlazadas. Los estudios respaldan sobre todo toxicidad, confusiones y distribución; las formas y colores salen en su mayoría de guías de campo. Ninguna persona experta en micología ha revisado la app. Las fotos las identificó la comunidad de iNaturalist y no todas las ha comprobado una persona experta. Los modelos 3D son orientativos y tampoco los ha revisado nadie experto: los cortes de huevos cerrados son esquemáticos.",
+  "home": {
+    "title": "Confirma en casa con la esporada",
+    "optional": "Es opcional. El resultado de arriba ya tiene en cuenta todo lo que se puede ver en el campo y no depende de este paso.",
+    "take": "Llévate un ejemplar entero, con la base completa, en papel y lejos de la comida. La esporada tarda una noche.",
+    "steps": "Se puede comprobar: {{steps}}.",
+    "button": "Ya estoy en casa"
+  },
+  "keyTraits": {
+    "title": "Rasgos de las {{genus}}",
+    "text": "Compruébalos juntos. Que no veas alguno no la descarta: se rompen, se caen o se quedan en la tierra.",
+    "missing": "Sin comprobar",
+    "of": "{{step}}: {{value}}"
+  }
+}

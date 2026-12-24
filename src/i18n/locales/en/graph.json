@@ -1,0 +1,54 @@
+{
+  "title": "Your path",
+  "help": {
+    "steps": "Tap a step to look at it again.",
+    "branches": "Dashed branches show where another answer would lead.",
+    "empty": "Every decision you make will be drawn here."
+  },
+  "recheck": {
+    "title": "Check these first",
+    "unsureOnKeyStep": "You answered “Not sure” on a key step",
+    "conflictsWithLead": "Does not fit the first candidate",
+    "conflictsWithLeadSpecies": "Does not fit: {{name}}",
+    "mistakeWouldHideDanger": "A mistake here would hide a deadly species",
+    "mistakeWouldHideDangerSpecies": "A mistake here would hide: {{name}}",
+    "unsureOnKeyStepSpecies": "You answered “Not sure” on a key step to tell apart: {{name}}"
+  },
+  "conflictsWith": "Does not fit {{name}}",
+  "ifItWere": "If it were: {{answer}}",
+  "wouldBringIn": "would bring in {{name}}",
+  "wouldBringInMore_one": "would bring in {{name}} and {{count}} more dangerous species",
+  "wouldBringInMore_other": "would bring in {{name}} and {{count}} more dangerous species",
+  "wouldLeadTo": "the first candidate would be {{name}}",
+  "noCandidateLeft": "no candidate would be left",
+  "moreBranches_one": "Show {{count}} more branch",
+  "moreBranches_other": "Show {{count}} more branches",
+  "candidates": {
+    "label": "Candidates",
+    "help": "Tap a candidate to mark the answers that do not fit it. Thicker lines fit better."
+  },
+  "empty": {
+    "none": {
+      "title": "No candidate is left",
+      "text": "No species in the app fits these answers. That does not make it harmless. Recheck the steps you were unsure about."
+    },
+    "tooFew": {
+      "title": "No candidates yet",
+      "text": "They will appear here once you have answered at least three questions."
+    }
+  },
+  "whatIf": "What if it were “{{answer}}”?",
+  "yourAnswer": "Your answer",
+  "otherAnswer": "The other answer",
+  "lead": {
+    "now": "The first candidate is now {{name}}.",
+    "other": "With that answer it would be {{name}}.",
+    "same": "With that answer the first candidate would not change.",
+    "none": "With that answer no candidate would be left."
+  },
+  "newDangers": "Dangerous species would come in",
+  "dropped": "If you change this answer, these others no longer apply",
+  "lookAgain": "Look at this step again",
+  "changeAnswer": "Change my answer to this",
+  "changeUnchecked": "What would change could not be checked"
+}

@@ -1,0 +1,13 @@
+{
+  "heading": "Found a mushroom? Take it step by step.",
+  "intro": "I guide you from first sight on the ground to showing it to an expert. At each step you choose what looks most like the one in front of you.",
+  "warning": {
+    "title": "This app never says what can be eaten",
+    "text": "It knows {{count}} species out of thousands and can be wrong. An expert must see the whole mushroom."
+  },
+  "region": "Where are you?",
+  "begin": "I have a mushroom in front of me",
+  "resume": "Continue",
+  "practice": "Practise with an example",
+  "previous": "Go back to the previous mushroom"
+}

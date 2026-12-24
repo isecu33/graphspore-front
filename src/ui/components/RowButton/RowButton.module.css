@@ -1,0 +1,33 @@
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 14px;
+  line-height: 1.25;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-lg);
+  background: var(--mantine-color-default);
+
+  @mixin hover {
+    background: var(--mantine-color-default-hover);
+  }
+}
+
+.label {
+  display: block;
+  font-weight: 500;
+}
+
+.description {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--mantine-font-size-sm);
+  color: var(--mantine-color-dimmed);
+}
+
+.icon {
+  flex: none;
+}

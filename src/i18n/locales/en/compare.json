@@ -1,0 +1,23 @@
+{
+  "open": "Compare examples",
+  "openAt": "See examples of: {{choice}}",
+  "view": {
+    "label": "How to compare",
+    "single": "One by one",
+    "side": "Side by side"
+  },
+  "yourAnswer": "Your answer",
+  "shades": "Shades that count as {{choice}}",
+  "showModel": "See the 3D model",
+  "hideModel": "Hide the 3D model",
+  "showPhotos": "See the photos",
+  "tellFrom": "How to tell it from: {{choice}}",
+  "tellApart": "{{first}} versus {{second}}",
+  "compareWith": "See side by side",
+  "compareWithNamed": "See side by side with: {{choice}}",
+  "choose": "Choose this",
+  "keep": "Keep this one",
+  "chooseNamed": "Choose this: {{choice}}",
+  "pick": "Pick the ones to see together",
+  "pickMore": "Pick at least two to compare them."
+}

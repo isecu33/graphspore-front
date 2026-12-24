@@ -1,0 +1,26 @@
+.carousel {
+  height: 100%;
+}
+
+/* Over the picture, clear of the credits at the bottom. */
+.indicators {
+  inset: 10px auto auto 10px;
+  justify-content: flex-start;
+  max-width: 60%;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: var(--gs-media-scrim);
+}
+
+.credits {
+  background: var(--gs-media-scrim);
+  border-color: transparent;
+  color: var(--gs-on-media);
+}
+
+.modelTag {
+  position: absolute;
+  inset: auto auto 6px 6px;
+  width: auto;
+  height: auto;
+}

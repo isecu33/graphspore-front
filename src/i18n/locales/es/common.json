@@ -1,0 +1,70 @@
+{
+  "appName": "GraphSpore",
+  "loading": "Cargando",
+  "retry": "Volver a intentarlo",
+  "close": "Cerrar",
+  "sources": "Fuentes",
+  "nav": {
+    "label": "Secciones principales",
+    "guide": "Guía",
+    "graph": "Grafo",
+    "candidates": "Candidatas"
+  },
+  "header": {
+    "settings": "Ajustes",
+    "openGraph": "Ver el grafo de decisiones",
+    "openGraphStage": "Ver el grafo de decisiones. Etapa actual: {{stage}}"
+  },
+  "connection": {
+    "title": "Sin conexión con la guía",
+    "bannerTitle": "No se han podido comprobar tus respuestas",
+    "offline": "La guía necesita internet para comprobar tus respuestas. Están guardadas en este teléfono. Busca cobertura y vuelve a intentarlo.",
+    "server": "La guía no responde ahora mismo. Tus respuestas están guardadas en este teléfono. Vuelve a intentarlo dentro de un momento.",
+    "request": "La guía no ha entendido esta petición. Tus respuestas están guardadas en este teléfono. Actualiza la app y vuelve a intentarlo.",
+    "noDecision": "Hasta entonces, no decidas nada sobre esta seta."
+  },
+  "crash": {
+    "title": "Algo ha fallado en la app",
+    "text": "Tus respuestas están guardadas en este teléfono. Recarga para seguir. Si vuelve a fallar, empieza de nuevo.",
+    "reload": "Recargar",
+    "startOver": "Borrar mis respuestas y empezar de nuevo"
+  },
+  "choice": {
+    "unsure": "No lo sé",
+    "none": "Ninguna encaja"
+  },
+  "danger": {
+    "deadly": "Mortal",
+    "poison": "Venenosa",
+    "bitter": "No comestible, muy amarga",
+    "care": "Tiene especies parecidas peligrosas"
+  },
+  "mixupDanger": {
+    "critical": "Puede matar",
+    "serious": "Intoxicación grave",
+    "moderate": "Hace enfermar",
+    "low": "Desagradable, no peligrosa"
+  },
+  "emergency": {
+    "open": "Alguien ya la ha comido",
+    "title": "Ya se ha comido",
+    "text": "Llama ahora al número de emergencias del lugar donde estás o a su centro de toxicología, aunque no haya síntomas. Guarda los restos.",
+    "call": "Llamar al {{phone}}",
+    "callName": "Llamar al {{phone}}, {{name}}, {{place}}",
+    "otherPlaces": "Números de otros lugares",
+    "missing": "No tenemos el número de tu zona. Llama al de emergencias del lugar donde estás."
+  },
+  "source": "Fuente",
+  "notRuledOut": "Aún no descartadas: {{possible}} de {{total}}",
+  "dropped": {
+    "title": "Algunas respuestas ya no cuentan",
+    "text": "No se aplican a la seta que describes ahora: {{steps}}. Si vuelves a cambiar esa descripción, se recuperan.",
+    "close": "Cerrar este aviso"
+  },
+  "restart": {
+    "button": "Reiniciar",
+    "doneTitle": "Empiezas con otra seta",
+    "doneText": "La anterior sigue guardada. También puedes volver a ella desde la pantalla de inicio.",
+    "undo": "Deshacer"
+  }
+}

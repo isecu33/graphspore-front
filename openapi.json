@@ -1,0 +1,2342 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "GraphSpore API",
+    "version": "1"
+  },
+  "components": {
+    "schemas": {}
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ok"
+                      ]
+                    },
+                    "version": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "version"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/content": {
+      "get": {
+        "operationId": "getContent",
+        "parameters": [
+          {
+            "schema": {
+              "default": "es",
+              "type": "string",
+              "enum": [
+                "es",
+                "en"
+              ]
+            },
+            "in": "query",
+            "name": "lang",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "type": "string"
+                    },
+                    "language": {
+                      "type": "string",
+                      "enum": [
+                        "es",
+                        "en"
+                      ]
+                    },
+                    "regions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "stages": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "enum": [
+                              "spot",
+                              "around",
+                              "mirror",
+                              "pick",
+                              "cut",
+                              "test",
+                              "print",
+                              "expert"
+                            ]
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "questions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "stage": {
+                            "type": "string",
+                            "enum": [
+                              "spot",
+                              "around",
+                              "mirror",
+                              "pick",
+                              "cut",
+                              "test",
+                              "print",
+                              "expert"
+                            ]
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Short name, for lists and the graph"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "instructions": {
+                            "type": "string"
+                          },
+                          "howKey": {
+                            "type": "string",
+                            "description": "Media key of the step that shows how to check it"
+                          },
+                          "key": {
+                            "type": "boolean",
+                            "description": "True when \"not sure\" here leaves a dangerous gap"
+                          },
+                          "choices": {
+                            "minItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                },
+                                "hint": {
+                                  "type": "string",
+                                  "description": "Second line, empty when there is none"
+                                },
+                                "swatch": {
+                                  "nullable": true,
+                                  "description": "CSS background for colour answers, when no picture exists",
+                                  "type": "string"
+                                },
+                                "mediaKey": {
+                                  "type": "string",
+                                  "description": "Key for photos and 3D models, such as \"base/sac\""
+                                },
+                                "lookAt": {
+                                  "nullable": true,
+                                  "description": "Photo angle that shows this answer best",
+                                  "type": "string"
+                                },
+                                "detail": {
+                                  "nullable": true,
+                                  "description": "How to recognise this choice, for the comparison view",
+                                  "type": "string"
+                                },
+                                "shades": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "Range of colours that count as this choice, as hex. Empty when it is not about colour"
+                                },
+                                "examplesKey": {
+                                  "nullable": true,
+                                  "description": "Media key with many different examples of this choice",
+                                  "type": "string"
+                                },
+                                "confusedWith": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "choice": {
+                                        "type": "string"
+                                      },
+                                      "difference": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "choice",
+                                      "difference"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "description": "Choices of the same step that are easily mixed up with this one, and how to tell them apart"
+                                },
+                                "onlyIf": {
+                                  "nullable": true,
+                                  "description": "Offer this choice only when each of these steps is unanswered or has one of these answers",
+                                  "type": "object",
+                                  "additionalProperties": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "label",
+                                "hint",
+                                "swatch",
+                                "mediaKey",
+                                "lookAt",
+                                "detail",
+                                "shades",
+                                "examplesKey",
+                                "confusedWith",
+                                "onlyIf"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "tip": {
+                            "nullable": true,
+                            "type": "object",
+                            "properties": {
+                              "trick": {
+                                "type": "string"
+                              },
+                              "caution": {
+                                "type": "string"
+                              },
+                              "sources": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "url": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "language": {
+                                      "type": "string",
+                                      "description": "Language of the page, such as \"en\""
+                                    }
+                                  },
+                                  "required": [
+                                    "title",
+                                    "url",
+                                    "language"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "trick",
+                              "caution",
+                              "sources"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "stage",
+                          "name",
+                          "title",
+                          "instructions",
+                          "howKey",
+                          "key",
+                          "choices",
+                          "tip"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "tests": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "stage": {
+                            "type": "string",
+                            "enum": [
+                              "spot",
+                              "around",
+                              "mirror",
+                              "pick",
+                              "cut",
+                              "test",
+                              "print",
+                              "expert"
+                            ]
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Short name, for lists and the graph"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "instructions": {
+                            "type": "string"
+                          },
+                          "howKey": {
+                            "type": "string",
+                            "description": "Media key of the step that shows how to check it"
+                          },
+                          "choices": {
+                            "minItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                },
+                                "hint": {
+                                  "type": "string",
+                                  "description": "Second line, empty when there is none"
+                                },
+                                "swatch": {
+                                  "nullable": true,
+                                  "description": "CSS background for colour answers, when no picture exists",
+                                  "type": "string"
+                                },
+                                "mediaKey": {
+                                  "type": "string",
+                                  "description": "Key for photos and 3D models, such as \"base/sac\""
+                                },
+                                "lookAt": {
+                                  "nullable": true,
+                                  "description": "Photo angle that shows this answer best",
+                                  "type": "string"
+                                },
+                                "detail": {
+                                  "nullable": true,
+                                  "description": "How to recognise this choice, for the comparison view",
+                                  "type": "string"
+                                },
+                                "shades": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "Range of colours that count as this choice, as hex. Empty when it is not about colour"
+                                },
+                                "examplesKey": {
+                                  "nullable": true,
+                                  "description": "Media key with many different examples of this choice",
+                                  "type": "string"
+                                },
+                                "confusedWith": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "choice": {
+                                        "type": "string"
+                                      },
+                                      "difference": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "choice",
+                                      "difference"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "description": "Choices of the same step that are easily mixed up with this one, and how to tell them apart"
+                                },
+                                "onlyIf": {
+                                  "nullable": true,
+                                  "description": "Offer this choice only when each of these steps is unanswered or has one of these answers",
+                                  "type": "object",
+                                  "additionalProperties": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "label",
+                                "hint",
+                                "swatch",
+                                "mediaKey",
+                                "lookAt",
+                                "detail",
+                                "shades",
+                                "examplesKey",
+                                "confusedWith",
+                                "onlyIf"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "speciesA": {
+                            "type": "string"
+                          },
+                          "speciesB": {
+                            "type": "string"
+                          },
+                          "weak": {
+                            "type": "boolean",
+                            "description": "A weak test never clears a dangerous species"
+                          },
+                          "explanation": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "stage",
+                          "name",
+                          "title",
+                          "instructions",
+                          "howKey",
+                          "choices",
+                          "speciesA",
+                          "speciesB",
+                          "weak",
+                          "explanation",
+                          "source"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "actions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "stage": {
+                            "type": "string",
+                            "enum": [
+                              "spot",
+                              "around",
+                              "mirror",
+                              "pick",
+                              "cut",
+                              "test",
+                              "print",
+                              "expert"
+                            ]
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "steps": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "expected": {
+                            "type": "string"
+                          },
+                          "mistake": {
+                            "type": "string"
+                          },
+                          "why": {
+                            "type": "string"
+                          },
+                          "mediaKeys": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "sources": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "title": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "language": {
+                                  "type": "string",
+                                  "description": "Language of the page, such as \"en\""
+                                }
+                              },
+                              "required": [
+                                "title",
+                                "url",
+                                "language"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "stage",
+                          "title",
+                          "steps",
+                          "expected",
+                          "mistake",
+                          "why",
+                          "mediaKeys",
+                          "sources"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "species": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "latin": {
+                            "type": "string"
+                          },
+                          "common": {
+                            "type": "string"
+                          },
+                          "synonyms": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "danger": {
+                            "type": "string",
+                            "enum": [
+                              "deadly",
+                              "poison",
+                              "bitter",
+                              "care"
+                            ],
+                            "description": "\"care\" means it has dangerous lookalikes. It never means edible."
+                          },
+                          "regions": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "note": {
+                            "type": "string"
+                          },
+                          "traits": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "questionId": {
+                                  "type": "string"
+                                },
+                                "typical": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "possible": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "questionId",
+                                "typical",
+                                "possible"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "sheet": {
+                            "type": "object",
+                            "properties": {
+                              "description": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "part": {
+                                      "type": "string",
+                                      "enum": [
+                                        "cap",
+                                        "under",
+                                        "stem",
+                                        "flesh",
+                                        "smell",
+                                        "spores",
+                                        "where",
+                                        "season"
+                                      ]
+                                    },
+                                    "text": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "part",
+                                    "text"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "variations": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "description",
+                              "variations"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "papers": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "title": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "language": {
+                                  "type": "string",
+                                  "description": "Language of the page, such as \"en\""
+                                }
+                              },
+                              "required": [
+                                "title",
+                                "url",
+                                "language"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "sources": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "title": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "language": {
+                                  "type": "string",
+                                  "description": "Language of the page, such as \"en\""
+                                }
+                              },
+                              "required": [
+                                "title",
+                                "url",
+                                "language"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "latin",
+                          "common",
+                          "synonyms",
+                          "danger",
+                          "regions",
+                          "note",
+                          "traits",
+                          "sheet",
+                          "papers",
+                          "sources"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "mixups": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "danger": {
+                            "type": "string",
+                            "enum": [
+                              "critical",
+                              "serious",
+                              "moderate",
+                              "low"
+                            ]
+                          },
+                          "species": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "nullable": true,
+                                  "description": "Null when the app does not know this species",
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "lookalikes": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "nullable": true,
+                                  "description": "Null when the app does not know this species",
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "description": "The main one first"
+                          },
+                          "mediaKeys": {
+                            "type": "array",
+                            "items": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "string"
+                                }
+                              ]
+                            },
+                            "minItems": 2,
+                            "maxItems": 2
+                          },
+                          "text": {
+                            "type": "string"
+                          },
+                          "difference": {
+                            "type": "string"
+                          },
+                          "steps": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "do": {
+                                  "type": "string"
+                                },
+                                "warning": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "do",
+                                "warning"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "evidence": {
+                            "type": "string",
+                            "enum": [
+                              "confusion",
+                              "danger only",
+                              "none",
+                              "not graded"
+                            ]
+                          },
+                          "needsExpertCheck": {
+                            "type": "boolean"
+                          },
+                          "sources": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "title": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "language": {
+                                  "type": "string",
+                                  "description": "Language of the page, such as \"en\""
+                                }
+                              },
+                              "required": [
+                                "title",
+                                "url",
+                                "language"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "danger",
+                          "species",
+                          "lookalikes",
+                          "mediaKeys",
+                          "text",
+                          "difference",
+                          "steps",
+                          "evidence",
+                          "needsExpertCheck",
+                          "sources"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "advice": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "text": {
+                            "type": "string"
+                          },
+                          "sources": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "title": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "language": {
+                                  "type": "string",
+                                  "description": "Language of the page, such as \"en\""
+                                }
+                              },
+                              "required": [
+                                "title",
+                                "url",
+                                "language"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "text",
+                          "sources"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "folkTests": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "text": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "object",
+                            "properties": {
+                              "title": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string",
+                                "format": "uri"
+                              },
+                              "language": {
+                                "type": "string",
+                                "description": "Language of the page, such as \"en\""
+                              }
+                            },
+                            "required": [
+                              "title",
+                              "url",
+                              "language"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "text",
+                          "source"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "practice": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "region": {
+                            "type": "string"
+                          },
+                          "answers": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "region",
+                          "answers"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "emergency": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "region": {
+                            "type": "string"
+                          },
+                          "place": {
+                            "type": "string",
+                            "description": "Country or area where the number works"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "phone": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "object",
+                            "properties": {
+                              "title": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string",
+                                "format": "uri"
+                              },
+                              "language": {
+                                "type": "string",
+                                "description": "Language of the page, such as \"en\""
+                              }
+                            },
+                            "required": [
+                              "title",
+                              "url",
+                              "language"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "region",
+                          "place",
+                          "name",
+                          "phone",
+                          "source"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "videos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "language": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "url",
+                          "language"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "language",
+                    "regions",
+                    "stages",
+                    "questions",
+                    "tests",
+                    "actions",
+                    "species",
+                    "mixups",
+                    "advice",
+                    "folkTests",
+                    "practice",
+                    "emergency",
+                    "videos"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "message"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/media": {
+      "get": {
+        "operationId": "getMedia",
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "photos": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "speciesId": {
+                            "type": "string"
+                          },
+                          "taxon": {
+                            "type": "string"
+                          },
+                          "angle": {
+                            "nullable": true,
+                            "type": "string",
+                            "enum": [
+                              "top",
+                              "side",
+                              "underside",
+                              "base",
+                              "section",
+                              "young",
+                              "habitat",
+                              "detail"
+                            ]
+                          },
+                          "thumbUrl": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "focus": {
+                            "type": "array",
+                            "items": {
+                              "anyOf": [
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ]
+                            },
+                            "minItems": 2,
+                            "maxItems": 2,
+                            "description": "Point of interest, 0 to 1 from the top left"
+                          },
+                          "alt": {
+                            "type": "object",
+                            "properties": {
+                              "es": {
+                                "type": "string"
+                              },
+                              "en": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "es",
+                              "en"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "author": {
+                            "type": "string"
+                          },
+                          "licence": {
+                            "type": "string"
+                          },
+                          "licenceUrl": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "pageUrl": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "backgroundDarkened": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "speciesId",
+                          "taxon",
+                          "angle",
+                          "thumbUrl",
+                          "url",
+                          "focus",
+                          "alt",
+                          "author",
+                          "licence",
+                          "licenceUrl",
+                          "pageUrl",
+                          "backgroundDarkened"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "keys": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Media key to photo ids, best first. Species use \"species/<id>\"."
+                    }
+                  },
+                  "required": [
+                    "photos",
+                    "keys"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/identify": {
+      "post": {
+        "operationId": "identify",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "answers": {
+                    "default": {},
+                    "description": "Step id to choice id. Test ids start with \"t:\". \"unsure\" is always valid, and \"none\" is valid for tests.",
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "doneActions": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "settings": {
+                    "default": {},
+                    "type": "object",
+                    "properties": {
+                      "region": {
+                        "default": "any",
+                        "type": "string"
+                      },
+                      "noKnife": {
+                        "default": false,
+                        "type": "boolean"
+                      },
+                      "noOvernight": {
+                        "default": false,
+                        "type": "boolean"
+                      },
+                      "askEverything": {
+                        "default": false,
+                        "type": "boolean"
+                      },
+                      "atHome": {
+                        "default": false,
+                        "description": "The person is back home and can make a spore print. Until then no overnight step is proposed",
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "default": "es",
+              "type": "string",
+              "enum": [
+                "es",
+                "en"
+              ]
+            },
+            "in": "query",
+            "name": "lang",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "answers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "description": "The answers after normalising, for example dropping those that no longer apply"
+                    },
+                    "droppedAnswers": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Steps whose answer no longer applies and was left out"
+                    },
+                    "next": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "action",
+                            "question",
+                            "test",
+                            "end"
+                          ]
+                        },
+                        "id": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "stage": {
+                          "type": "string",
+                          "enum": [
+                            "spot",
+                            "around",
+                            "mirror",
+                            "pick",
+                            "cut",
+                            "test",
+                            "print",
+                            "expert"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "id",
+                        "stage"
+                      ],
+                      "additionalProperties": false,
+                      "description": "\"end\" once everything that can be seen in the field is done, even when overnight steps remain"
+                    },
+                    "laterSteps": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Overnight steps, such as the spore print, that can still confirm the result. Never needed to get one"
+                    },
+                    "testProgress": {
+                      "type": "object",
+                      "properties": {
+                        "asked": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "max": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "asked",
+                        "max"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "answeredCount": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "possibleCount": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "totalSpecies": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "candidates": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "speciesId": {
+                            "type": "string"
+                          },
+                          "score": {
+                            "type": "number"
+                          },
+                          "inRegion": {
+                            "type": "boolean"
+                          },
+                          "fits": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "possible": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "conflicts": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "weakSupport": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Weak tests that point here. They are a clue, not a fit"
+                          },
+                          "unchecked": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "speciesId",
+                          "score",
+                          "inRegion",
+                          "fits",
+                          "possible",
+                          "conflicts",
+                          "weakSupport",
+                          "unchecked"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "stillPossibleDangers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "speciesId": {
+                            "type": "string"
+                          },
+                          "score": {
+                            "type": "number"
+                          },
+                          "inRegion": {
+                            "type": "boolean"
+                          },
+                          "fits": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "possible": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "conflicts": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "weakSupport": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Weak tests that point here. They are a clue, not a fit"
+                          },
+                          "unchecked": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "speciesId",
+                          "score",
+                          "inRegion",
+                          "fits",
+                          "possible",
+                          "conflicts",
+                          "weakSupport",
+                          "unchecked"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "lookalikes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "testId": {
+                            "type": "string"
+                          },
+                          "outcome": {
+                            "type": "string",
+                            "enum": [
+                              "pending",
+                              "pointsTo",
+                              "weakClue",
+                              "undecided"
+                            ]
+                          },
+                          "pointsTo": {
+                            "nullable": true,
+                            "description": "Species the result points to, whatever its danger. Always name it to the person",
+                            "type": "string"
+                          },
+                          "speciesA": {
+                            "type": "string"
+                          },
+                          "speciesB": {
+                            "type": "string"
+                          },
+                          "dangerous": {
+                            "type": "boolean",
+                            "description": "At least one of the two is poisonous or deadly"
+                          }
+                        },
+                        "required": [
+                          "testId",
+                          "outcome",
+                          "pointsTo",
+                          "speciesA",
+                          "speciesB",
+                          "dangerous"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "mixups": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "mixupId": {
+                            "type": "string"
+                          },
+                          "stop": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Steps whose answer matches a stop condition"
+                          },
+                          "tests": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "testId": {
+                                  "type": "string"
+                                },
+                                "outcome": {
+                                  "type": "string",
+                                  "enum": [
+                                    "pending",
+                                    "pointsTo",
+                                    "weakClue",
+                                    "undecided"
+                                  ]
+                                },
+                                "pointsTo": {
+                                  "nullable": true,
+                                  "description": "Species the result points to, whatever its danger. Always name it to the person",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "testId",
+                                "outcome",
+                                "pointsTo"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "description": "Every test between the species of this mix-up, results that point to a dangerous species first"
+                          }
+                        },
+                        "required": [
+                          "mixupId",
+                          "stop",
+                          "tests"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "severity": {
+                            "type": "string",
+                            "enum": [
+                              "info",
+                              "danger"
+                            ]
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "text": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "severity",
+                          "title",
+                          "text",
+                          "source"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "answers",
+                    "droppedAnswers",
+                    "next",
+                    "laterSteps",
+                    "testProgress",
+                    "answeredCount",
+                    "possibleCount",
+                    "totalSpecies",
+                    "candidates",
+                    "stillPossibleDangers",
+                    "lookalikes",
+                    "mixups",
+                    "warnings"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "message"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/identify/preview": {
+      "post": {
+        "operationId": "preview",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "answers": {
+                    "default": {},
+                    "description": "Step id to choice id. Test ids start with \"t:\". \"unsure\" is always valid, and \"none\" is valid for tests.",
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "doneActions": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "settings": {
+                    "default": {},
+                    "type": "object",
+                    "properties": {
+                      "region": {
+                        "default": "any",
+                        "type": "string"
+                      },
+                      "noKnife": {
+                        "default": false,
+                        "type": "boolean"
+                      },
+                      "noOvernight": {
+                        "default": false,
+                        "type": "boolean"
+                      },
+                      "askEverything": {
+                        "default": false,
+                        "type": "boolean"
+                      },
+                      "atHome": {
+                        "default": false,
+                        "description": "The person is back home and can make a spore print. Until then no overnight step is proposed",
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "stepId": {
+                    "type": "string"
+                  },
+                  "choice": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "stepId",
+                  "choice"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "default": "es",
+              "type": "string",
+              "enum": [
+                "es",
+                "en"
+              ]
+            },
+            "in": "query",
+            "name": "lang",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "severity": {
+                            "type": "string",
+                            "enum": [
+                              "info",
+                              "danger"
+                            ]
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "text": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "severity",
+                          "title",
+                          "text",
+                          "source"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "explanation": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string"
+                        },
+                        "source": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "severity": {
+                          "type": "string",
+                          "enum": [
+                            "info",
+                            "danger"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "text",
+                        "source",
+                        "severity"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "warnings",
+                    "explanation"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "message"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/identify/graph": {
+      "post": {
+        "operationId": "getGraph",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "answers": {
+                    "default": {},
+                    "description": "Step id to choice id. Test ids start with \"t:\". \"unsure\" is always valid, and \"none\" is valid for tests.",
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "doneActions": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "settings": {
+                    "default": {},
+                    "type": "object",
+                    "properties": {
+                      "region": {
+                        "default": "any",
+                        "type": "string"
+                      },
+                      "noKnife": {
+                        "default": false,
+                        "type": "boolean"
+                      },
+                      "noOvernight": {
+                        "default": false,
+                        "type": "boolean"
+                      },
+                      "askEverything": {
+                        "default": false,
+                        "type": "boolean"
+                      },
+                      "atHome": {
+                        "default": false,
+                        "description": "The person is back home and can make a spore print. Until then no overnight step is proposed",
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "nodes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "stepId": {
+                            "type": "string"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "question",
+                              "test"
+                            ]
+                          },
+                          "stage": {
+                            "type": "string",
+                            "enum": [
+                              "spot",
+                              "around",
+                              "mirror",
+                              "pick",
+                              "cut",
+                              "test",
+                              "print",
+                              "expert"
+                            ]
+                          },
+                          "choice": {
+                            "type": "string"
+                          },
+                          "deviations": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "choice": {
+                                  "type": "string"
+                                },
+                                "leadSpeciesId": {
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                "changesLead": {
+                                  "type": "boolean"
+                                },
+                                "newDangers": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "speciesId": {
+                                        "type": "string"
+                                      },
+                                      "inRegion": {
+                                        "type": "boolean"
+                                      }
+                                    },
+                                    "required": [
+                                      "speciesId",
+                                      "inRegion"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "description": "Species of the region first"
+                                },
+                                "weight": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 4,
+                                  "description": "0 means nothing changes, 4 is the most serious"
+                                }
+                              },
+                              "required": [
+                                "choice",
+                                "leadSpeciesId",
+                                "changesLead",
+                                "newDangers",
+                                "weight"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "stepId",
+                          "kind",
+                          "stage",
+                          "choice",
+                          "deviations"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "In field order"
+                    },
+                    "recheck": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "stepId": {
+                            "type": "string"
+                          },
+                          "reason": {
+                            "type": "string",
+                            "enum": [
+                              "unsureOnKeyStep",
+                              "conflictsWithLead",
+                              "mistakeWouldHideDanger"
+                            ]
+                          },
+                          "speciesId": {
+                            "nullable": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "stepId",
+                          "reason",
+                          "speciesId"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "candidates": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "speciesId": {
+                            "type": "string"
+                          },
+                          "score": {
+                            "type": "number"
+                          },
+                          "inRegion": {
+                            "type": "boolean"
+                          },
+                          "fits": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "possible": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "conflicts": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "weakSupport": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Weak tests that point here. They are a clue, not a fit"
+                          },
+                          "unchecked": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "speciesId",
+                          "score",
+                          "inRegion",
+                          "fits",
+                          "possible",
+                          "conflicts",
+                          "weakSupport",
+                          "unchecked"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "nodes",
+                    "recheck",
+                    "candidates"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "message"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

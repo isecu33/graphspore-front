@@ -1,0 +1,95 @@
+.cell {
+  position: relative;
+  display: flex;
+  min-width: 0;
+
+  &[data-full-width] {
+    grid-column: 1 / -1;
+  }
+}
+
+.action {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+
+  /* Only words: beside them, in the middle. */
+  [data-full-width] > & {
+    display: grid;
+    align-content: center;
+    bottom: 6px;
+  }
+}
+
+.root {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--mantine-color-default);
+  border-color: var(--mantine-color-default-border);
+  color: var(--mantine-color-text);
+  transition: background-color 120ms ease;
+
+  &[data-full-width] {
+    min-height: 60px;
+    justify-content: center;
+  }
+
+  &[data-checked] {
+    background: var(--gs-accent-soft);
+    border-color: var(--mantine-color-accent-filled);
+    box-shadow: inset 0 0 0 2px var(--mantine-color-accent-filled);
+  }
+
+  @mixin hover {
+    border-color: var(--mantine-color-accent-filled);
+  }
+}
+
+/* Under its card, across the whole group. */
+.detail {
+  grid-column: 1 / -1;
+}
+
+.media {
+  display: block;
+  position: relative;
+  aspect-ratio: 1;
+
+  /* A picture alone in its row does not fill the phone. */
+  [data-full-width] > & {
+    aspect-ratio: 2;
+  }
+}
+
+.swatch {
+  display: block;
+  height: 44px;
+  margin: 12px 14px 0;
+  border-radius: var(--mantine-radius-sm);
+  border: 1px solid var(--mantine-color-default-border);
+}
+
+.body {
+  display: block;
+  padding: 10px 14px 12px;
+  line-height: 1.25;
+
+  [data-with-action][data-full-width] & {
+    padding-right: 58px;
+  }
+}
+
+.label {
+  display: block;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.3;
+  color: var(--mantine-color-dimmed);
+}

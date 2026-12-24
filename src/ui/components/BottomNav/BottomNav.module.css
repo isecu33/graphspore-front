@@ -1,0 +1,20 @@
+.root {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  height: 100%;
+}
+
+.item {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  font-size: var(--mantine-font-size-xs);
+  color: var(--mantine-color-dimmed);
+
+  &[aria-current] {
+    color: var(--mantine-color-accent-text);
+    font-weight: 600;
+  }
+}

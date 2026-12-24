@@ -1,0 +1,20 @@
+{
+  "notInRegion": "not recorded in your region",
+  "withDanger": "{{name}} ({{danger}})",
+  "withRegion": "{{name}}, {{region}}",
+  "sourceLanguage": {
+    "en": "in English",
+    "es": "in Spanish",
+    "other": "in another language"
+  },
+  "sourceTitle": "{{title}} ({{language}})",
+  "loadError": "This data could not be loaded. Do not decide anything while it is missing.",
+  "updating": "Checking your answers",
+  "continueGuide": "Continue with the guide",
+  "trait": {
+    "volva": "Volva",
+    "ring": "Ring",
+    "patches": "Loose patches on the cap",
+    "gillColour": "Gill colour"
+  }
+}
