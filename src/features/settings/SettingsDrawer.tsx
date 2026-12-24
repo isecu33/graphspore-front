@@ -2,6 +2,7 @@ import { Select, Stack, Switch, Text } from '@mantine/core';
 import { useCatalog } from '@/api';
 import { EmergencyButton } from '@/features/emergency';
 import { MediaCreditsButton } from '@/features/media';
+import { OfflineCard } from '@/features/offline';
 import { useSession } from '@/features/session';
 import { LANGUAGES, useTranslation } from '@/i18n';
 import { Sheet } from '@/ui';
@@ -75,6 +76,7 @@ export function SettingsDrawer({ opened, onClose }: SettingsDrawerProps) {
             {t('keepsStep')}
           </Text>
         )}
+        <OfflineCard variant="full" />
         <EmergencyButton fullWidth />
         <MediaCreditsButton fullWidth />
       </Stack>

@@ -21,6 +21,7 @@
   },
   "backgroundDarkened": "background darkened",
   "photoError": "This photo could not be loaded.",
+  "notSaved": "This photo is not downloaded.",
   "loadError": "The pictures could not be loaded.",
   "modelError": "The 3D model could not be loaded.",
   "modelShort": "3D model",

@@ -2,6 +2,7 @@ import { Alert, Button, Select, Text, Title } from '@mantine/core';
 import { useCatalog } from '@/api';
 import { EmergencyButton } from '@/features/emergency';
 import { MediaView } from '@/features/media';
+import { OfflineCard } from '@/features/offline';
 import { useSession } from '@/features/session';
 import { useTranslation } from '@/i18n';
 import { ScreenLayout } from '@/ui';
@@ -39,6 +40,7 @@ export function StartScreen() {
           if (region) updateSettings({ region });
         }}
       />
+      <OfflineCard variant="short" />
       {hasPrevious && <Button onClick={restorePrevious}>{t('previous')}</Button>}
       <PracticeList />
     </ScreenLayout>

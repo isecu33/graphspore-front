@@ -23,6 +23,11 @@
     "request": "La guía no ha entendido esta petición. Tus respuestas están guardadas en este teléfono. Actualiza la app y vuelve a intentarlo.",
     "noDecision": "Hasta entonces, no decidas nada sobre esta seta."
   },
+  "appUpdate": {
+    "title": "Hay una versión nueva de la app",
+    "text": "También empieza sola la próxima vez que abras la app.",
+    "start": "Usarla ahora"
+  },
   "crash": {
     "title": "Algo ha fallado en la app",
     "text": "Tus respuestas están guardadas en este teléfono. Recarga para seguir. Si vuelve a fallar, empieza de nuevo.",

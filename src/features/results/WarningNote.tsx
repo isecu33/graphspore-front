@@ -1,8 +1,8 @@
 import { Alert } from '@mantine/core';
 import type { ReactNode } from 'react';
 import type { Warning } from '@/api';
+import { ExternalLinks } from '@/features/offline';
 import { useTranslation } from '@/i18n';
-import { LinkList } from '@/ui';
 
 const siteName = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
@@ -18,7 +18,7 @@ export function WarningNote({ severity, title, source, children }: WarningNotePr
   return (
     <Alert title={title} {...(severity === 'danger' && { color: 'danger', variant: 'light' })}>
       {children}
-      <LinkList mt="xs" label={t('source')} links={[{ title: siteName(source), url: source }]} />
+      <ExternalLinks mt="xs" label={t('source')} links={[{ title: siteName(source), url: source }]} />
     </Alert>
   );
 }

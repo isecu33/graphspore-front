@@ -1,5 +1,6 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { CatalogProvider, createCatalog, useContent } from '@/api';
+import { saveEmergencyNumbers } from '@/features/emergency';
 import { AppFrame } from '@/ui';
 import { ConnectionLostScreen } from './ConnectionLostScreen';
 import { LoadingScreen } from './LoadingScreen';
@@ -11,6 +12,9 @@ export function CatalogGate({ children }: { children: ReactNode }) {
   const [last, setLast] = useState(data);
   if (data && data !== last) setLast(data);
   const catalog = useMemo(() => last && createCatalog(last), [last]);
+  useEffect(() => {
+    if (last) saveEmergencyNumbers(last);
+  }, [last]);
   if (catalog) return <CatalogProvider value={catalog}>{children}</CatalogProvider>;
   return (
     <AppFrame>

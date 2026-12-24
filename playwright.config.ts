@@ -1,9 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
-import { apiUrl } from './e2e/support/env';
+import { apiUrl, servedApiUrl } from './e2e/support/env';
 
 const port = Number(process.env.E2E_PORT ?? 4173);
-/** Apart from `dist` and from each other, because the build holds the address of the API. */
-const outDir = `node_modules/.cache/e2e-${apiUrl ? 'full' : 'smoke'}`;
+const outDir = 'node_modules/.cache/e2e';
 const phone = (width: number, height: number) => ({
   ...devices['Pixel 7'],
   viewport: { width, height },
@@ -26,6 +25,8 @@ export default defineConfig({
     locale: 'es-ES',
     // The 3D models stand still: turning them without a graphics card takes the time of the tests.
     contextOptions: { reducedMotion: 'reduce' },
+    // Playwright cannot see the requests that a service worker answers. e2e/full/offline.spec.ts allows it.
+    serviceWorkers: 'block',
     // Recording every test would cost a good part of their time. Use --trace on to look into a fault.
     trace: 'on-first-retry',
     // Lets a machine with Chrome run the tests without downloading a browser: PLAYWRIGHT_CHANNEL=chrome
@@ -37,9 +38,9 @@ export default defineConfig({
     { name: 'short-phone', use: phone(360, 740), testMatch: ['smoke.spec.ts', 'full/screens.spec.ts'] },
   ],
   webServer: {
-    command: `npx vite build --outDir ${outDir} && npx vite preview --outDir ${outDir} --port ${port} --strictPort`,
+    // Not `vite preview`, which has none of the headers of production.
+    command: `npx vite build --outDir ${outDir} && npx tsx e2e/support/server.ts ${outDir} ${port} ${servedApiUrl}`,
     port,
-    env: apiUrl ? { VITE_API_URL: apiUrl } : {},
     // A server left from before would serve an old build, perhaps with the address of another API.
     reuseExistingServer: false,
   },

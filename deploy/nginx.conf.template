@@ -6,7 +6,7 @@ server {
   gzip_types text/css application/javascript application/json image/svg+xml application/manifest+json;
 
   # Set on the server, not in the locations: an add_header inside a location would drop all of these.
-  add_header Content-Security-Policy "default-src 'self'; connect-src 'self' ${API_URL}; img-src 'self' data: blob: https: ${API_URL}; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'" always;
+  add_header Content-Security-Policy "default-src 'self'; connect-src 'self' ${API_URL} ${MEDIA_URL}; img-src 'self' data: blob: https: ${API_URL}; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'" always;
   add_header X-Content-Type-Options nosniff always;
   add_header Referrer-Policy strict-origin-when-cross-origin always;
   add_header Cache-Control $cache_policy always;
@@ -15,6 +15,12 @@ server {
 
   # The address of the API can change without a new build.
   location = /config.js { default_type application/javascript; return 200 'window.__CONFIG__ = { apiUrl: "${API_URL}" };'; }
+
+  # sw.js, index.html and the manifest keep the default "no-cache" below: a phone must notice a new version at once.
+  location = /manifest.webmanifest { default_type application/manifest+json; }
+
+  # Only the service worker of the app answers here, with the guide saved on the phone.
+  location /offline/ { return 404; }
 
   location /assets/ { try_files $uri =404; }
   location / { try_files $uri /index.html; }

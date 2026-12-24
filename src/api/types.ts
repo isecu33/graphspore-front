@@ -44,3 +44,6 @@ export type Recheck = Graph['recheck'][number];
 export type Answers = Record<string, string>;
 /** Everything the API needs to know about the person's mushroom. It keeps nothing, so each request sends it all. */
 export type SessionInput = Required<Body<'identify'>>;
+export type PreviewInput = SessionInput & Pick<Body<'preview'>, 'stepId' | 'choice'>;
+/** What the server has to download, with its size. */
+export type OfflineManifest = Ok<'getOffline'>;

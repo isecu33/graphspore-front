@@ -1,8 +1,8 @@
 import { Paper, Stack, Text } from '@mantine/core';
 import { useCatalog, type Lookalike } from '@/api';
+import { ExternalLinks } from '@/features/offline';
 import { useLabels } from '@/features/session';
 import { useTranslation } from '@/i18n';
-import { LinkList } from '@/ui';
 import { SimilarTitle } from './SimilarTitle';
 import { SpeciesPair } from './SpeciesPair';
 import { TestResultLine } from './TestResultLine';
@@ -26,7 +26,7 @@ export function LookalikeCard({ lookalike }: { lookalike: Lookalike }) {
         />
         <Text>{labels.text(test.explanation)}</Text>
         <TestResultLine test={lookalike} />
-        <LinkList links={[{ title: t('common:source'), url: test.source }]} />
+        <ExternalLinks links={[{ title: t('common:source'), url: test.source }]} />
       </Stack>
     </Paper>
   );

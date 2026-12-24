@@ -1,9 +1,9 @@
 import { Accordion, Stack, Text, Title } from '@mantine/core';
 import type { Warning } from '@/api';
+import { ExternalLinks } from '@/features/offline';
 import { WarningNote } from '@/features/results';
 import { useLabels } from '@/features/session';
 import { useTranslation } from '@/i18n';
-import { LinkList } from '@/ui';
 
 function WarningText({ warning: { text, source } }: { warning: Warning }) {
   const { t } = useTranslation(['candidates', 'common']);
@@ -11,7 +11,7 @@ function WarningText({ warning: { text, source } }: { warning: Warning }) {
   return (
     <>
       <Text>{labels.text(text)}</Text>
-      <LinkList mt="xs" links={[{ title: t('common:source'), url: source }]} />
+      <ExternalLinks mt="xs" links={[{ title: t('common:source'), url: source }]} />
     </>
   );
 }

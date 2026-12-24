@@ -27,6 +27,8 @@ They need a browser: run `npx playwright install chromium` first, or set `PLAYWR
 
 `npm run e2e` alone runs the smoke tests, with a fake API. CI runs only these, because the API is in a private repository.
 
+All of them use the headers of `deploy/nginx.conf.template`, with its security policy.
+
 The full tests in `e2e/full` walk through the app with the real API. Start it from its own repository, and give its address here:
 
 ```sh
@@ -53,5 +55,9 @@ The Docker image does both and takes the address from `API_URL`. It listens on 8
 docker build -t graphspore-front .
 docker run -p 8081:8080 -e API_URL=https://api.example.com graphspore-front
 ```
+
+**The app needs https**, with its own certificate or behind a proxy that has one. Without it browsers allow neither installing the app nor the download for the forest (`localhost` is the only exception), and the rest works. The API then needs https too. On another server than nginx, `sw.js`, `index.html` and `manifest.webmanifest` must not have a long cache.
+
+If the API serves its photos from another address (`MEDIA_BASE_URL`), give that address in `MEDIA_URL`, for the security policy to allow the download of the photos.
 
 The API must allow the address of the app in its `ALLOWED_ORIGINS`.

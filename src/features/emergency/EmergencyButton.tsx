@@ -12,7 +12,8 @@ const ADVICE_ID = 'already-eaten';
 export function EmergencyButton(props: ButtonProps) {
   const { t } = useTranslation();
   const [opened, { open, close }] = useDisclosure(false);
-  const advice = useCatalog().advice(ADVICE_ID);
+  const { advice: adviceOf, content } = useCatalog();
+  const advice = adviceOf(ADVICE_ID);
   return (
     <>
       <Button {...props} onClick={open}>
@@ -24,7 +25,7 @@ export function EmergencyButton(props: ButtonProps) {
           <Alert color="danger" variant="filled">
             {t('emergency.text')}
           </Alert>
-          <EmergencyContacts />
+          <EmergencyContacts numbers={content} />
           {advice && (
             <>
               <Text>{advice.text}</Text>

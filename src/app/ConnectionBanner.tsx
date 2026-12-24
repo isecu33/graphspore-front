@@ -1,5 +1,6 @@
 import { Alert, Button, Stack } from '@mantine/core';
 import { ApiError, useContent } from '@/api';
+import { NextTimeHint } from '@/features/offline';
 import { useSession } from '@/features/session';
 import { useTranslation } from '@/i18n';
 
@@ -24,6 +25,7 @@ export function ConnectionBanner() {
     >
       <Stack gap="sm" align="start">
         {t(`connection.${error instanceof ApiError ? error.kind : 'server'}`)} {t('connection.noDecision')}
+        <NextTimeHint />
         <Button size="sm" onClick={retry}>
           {t('retry')}
         </Button>

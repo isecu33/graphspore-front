@@ -100,6 +100,9 @@ it('follows the choice of the person everywhere', async () => {
 it('says when a photo or the whole list cannot be loaded', async () => {
   const { unmount } = renderApp(<MediaView mediaKey="species/camp" />, { settings: { language: 'en' } });
   fireEvent.error(await screen.findByRole('img'));
+  // The small one may be there when the large one is not.
+  expect(screen.getByRole('img')).toHaveAttribute('src', expect.stringContaining('/thumb/229358247.jpg'));
+  fireEvent.error(screen.getByRole('img'));
   expect(screen.getByText('This photo could not be loaded.')).toBeInTheDocument();
   unmount();
 

@@ -23,6 +23,11 @@
     "request": "The guide did not understand this request. Your answers are saved on this phone. Update the app and try again.",
     "noDecision": "Until then, do not decide anything about this mushroom."
   },
+  "appUpdate": {
+    "title": "There is a new version of the app",
+    "text": "It also starts by itself the next time you open the app.",
+    "start": "Use it now"
+  },
   "crash": {
     "title": "Something went wrong in the app",
     "text": "Your answers are saved on this phone. Reload to continue. If it fails again, start over.",

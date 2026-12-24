@@ -21,6 +21,7 @@
   },
   "backgroundDarkened": "fondo oscurecido",
   "photoError": "No se ha podido cargar esta foto.",
+  "notSaved": "Esta foto no está descargada.",
   "loadError": "No se han podido cargar las imágenes.",
   "modelError": "No se ha podido cargar el modelo 3D.",
   "modelShort": "Modelo 3D",

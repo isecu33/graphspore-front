@@ -2,5 +2,9 @@ export { createCatalog, isTestStep, testStepId, type AnswerStep, type Catalog } 
 export { ApiLanguageProvider, CatalogProvider, useApiLanguage, useCatalog } from './context';
 export { ApiError, type ApiErrorKind } from './errors';
 export { useContent, useGraph, useIdentify, useMedia, usePreview } from './hooks';
+export { OfflineContext, useOffline } from './offline/context';
+export { SKIP_WAITING } from './offline/names';
+export { OfflineProvider } from './offline/OfflineProvider';
+export { isReady, offlineStatus, type OfflineState, type OfflineStatus } from './offline/state';
 export { createQueryClient } from './queryClient';
 export type * from './types';

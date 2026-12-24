@@ -1,39 +1,50 @@
 import { keepPreviousData, skipToken, useQuery } from '@tanstack/react-query';
-import { call } from './client';
-import { apiUrl } from './config';
 import { useApiLanguage } from './context';
-import type { Media, Photo, SessionInput } from './types';
+import { contentKey } from './keys';
+import { useOffline } from './offline/context';
+import { DeviceEngineError, type Source } from './source';
+import type { SessionInput } from './types';
 
 /** Content and photos only change with a new version of the API. */
 const LONG = Infinity;
 
-export function useContent() {
+type Ask<Answer> = (source: Source, signal: AbortSignal) => Promise<Answer>;
+
+/** Turns a question into the function of a query, once it is known who answers. */
+function useAsk() {
   const lang = useApiLanguage();
+  const { source, leaveDevice } = useOffline();
+  const ask = <Answer>(question: Ask<Answer>) =>
+    source
+      ? async ({ signal }: { signal: AbortSignal }) => {
+          try {
+            return await question(source, signal);
+          } catch (error) {
+            // Changes the source, and with it the key of this query, which then asks the network.
+            if (error instanceof DeviceEngineError) await leaveDevice(lang, signal);
+            throw error;
+          }
+        }
+      : skipToken;
+  return { lang, source, ask };
+}
+
+export function useContent() {
+  const { lang, source, ask } = useAsk();
   return useQuery({
-    queryKey: ['content', lang],
-    queryFn: ({ signal }) =>
-      call((api, s) => api.GET('/v1/content', { params: { query: { lang } }, signal: s }), signal),
+    queryKey: contentKey(source, lang),
+    queryFn: ask((from, signal) => from.content(lang, signal)),
     staleTime: LONG,
     gcTime: LONG,
     placeholderData: keepPreviousData,
   });
 }
 
-/** The API may give paths on itself. Here they become full addresses. */
-function withFullUrls(media: Media): Media {
-  const base = `${apiUrl()}/`;
-  const full = (url: string) => new URL(url, base).href;
-  const photos: Record<string, Photo> = {};
-  for (const [id, photo] of Object.entries(media.photos)) {
-    photos[id] = { ...photo, url: full(photo.url), thumbUrl: full(photo.thumbUrl) };
-  }
-  return { ...media, photos };
-}
-
 export function useMedia() {
+  const { source, ask } = useAsk();
   return useQuery({
-    queryKey: ['media'],
-    queryFn: async ({ signal }) => withFullUrls(await call((api, s) => api.GET('/v1/media', { signal: s }), signal)),
+    queryKey: ['media', source?.id],
+    queryFn: ask((from, signal) => from.media(signal)),
     staleTime: LONG,
     gcTime: LONG,
   });
@@ -44,11 +55,10 @@ export function useMedia() {
  * previous result and `isPlaceholderData` is true. After an error there is no data: old results never pass as new.
  */
 export function useIdentify(session: SessionInput) {
-  const lang = useApiLanguage();
+  const { lang, source, ask } = useAsk();
   return useQuery({
-    queryKey: ['identify', lang, session],
-    queryFn: ({ signal }) =>
-      call((api, s) => api.POST('/v1/identify', { params: { query: { lang } }, body: session, signal: s }), signal),
+    queryKey: ['identify', source?.id, lang, session],
+    queryFn: ask((from, signal) => from.identify(session, lang, signal)),
     staleTime: LONG,
     placeholderData: keepPreviousData,
   });
@@ -56,31 +66,21 @@ export function useIdentify(session: SessionInput) {
 
 /** Warnings for a choice before it is saved. Does nothing while `choice` is null. */
 export function usePreview(session: SessionInput, stepId: string, choice: string | null) {
-  const lang = useApiLanguage();
+  const { lang, source, ask } = useAsk();
   return useQuery({
-    queryKey: ['preview', lang, session, stepId, choice],
+    queryKey: ['preview', source?.id, lang, session, stepId, choice],
     queryFn:
-      choice === null
-        ? skipToken
-        : ({ signal }) =>
-            call(
-              (api, s) =>
-                api.POST('/v1/identify/preview', {
-                  params: { query: { lang } },
-                  body: { ...session, stepId, choice },
-                  signal: s,
-                }),
-              signal,
-            ),
+      choice === null ? skipToken : ask((from, signal) => from.preview({ ...session, stepId, choice }, lang, signal)),
     staleTime: LONG,
     // No previous data here: a warning about another choice would be wrong.
   });
 }
 
 export function useGraph(session: SessionInput) {
+  const { source, ask } = useAsk();
   return useQuery({
-    queryKey: ['graph', session],
-    queryFn: ({ signal }) => call((api, s) => api.POST('/v1/identify/graph', { body: session, signal: s }), signal),
+    queryKey: ['graph', source?.id, session],
+    queryFn: ask((from, signal) => from.graph(session, signal)),
     staleTime: LONG,
     placeholderData: keepPreviousData,
   });

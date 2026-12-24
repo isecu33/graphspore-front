@@ -1,5 +1,5 @@
 import { Accordion, Button, Paper, Stack, Text, Title } from '@mantine/core';
-import { useCatalog, type EmergencyContact } from '@/api';
+import type { Content, EmergencyContact } from '@/api';
 import { SourceLinks } from '@/features/results';
 import { useSettings } from '@/features/session';
 import { useTranslation } from '@/i18n';
@@ -34,12 +34,14 @@ function ContactCard({ contact }: { contact: EmergencyContact }) {
   );
 }
 
-function RegionContacts({ regions }: { regions: readonly string[] }) {
-  const { content, regionName } = useCatalog();
+/** The part of the content that the numbers need. */
+export type EmergencyNumbers = Pick<Content, 'emergency' | 'regions'>;
+
+function RegionContacts({ regions, numbers }: { regions: readonly string[]; numbers: EmergencyNumbers }) {
   return regions.map((region) => (
     <Stack key={region} gap="sm">
-      <Title order={3}>{regionName(region)}</Title>
-      {content.emergency
+      <Title order={3}>{numbers.regions.find(({ id }) => id === region)?.name}</Title>
+      {numbers.emergency
         .filter((contact) => contact.region === region)
         .map((contact) => (
           <ContactCard key={`${contact.place}${contact.phone}`} contact={contact} />
@@ -49,22 +51,26 @@ function RegionContacts({ regions }: { regions: readonly string[] }) {
 }
 
 /** Numbers of the chosen region first and the others behind a fold, or all of them when no region is chosen. */
-export function EmergencyContacts() {
+export function EmergencyContacts({ numbers }: { numbers: EmergencyNumbers }) {
   const { t } = useTranslation();
   const { region } = useSettings();
-  const regions = [...new Set(useCatalog().content.emergency.map((contact) => contact.region))];
-  if (region === ANYWHERE) return <RegionContacts regions={regions} />;
+  const regions = [...new Set(numbers.emergency.map((contact) => contact.region))];
+  if (region === ANYWHERE) return <RegionContacts regions={regions} numbers={numbers} />;
   const others = regions.filter((id) => id !== region);
   return (
     <>
-      {regions.includes(region) ? <RegionContacts regions={[region]} /> : <Text>{t('emergency.missing')}</Text>}
+      {regions.includes(region) ? (
+        <RegionContacts regions={[region]} numbers={numbers} />
+      ) : (
+        <Text>{t('emergency.missing')}</Text>
+      )}
       {others.length > 0 && (
         <Accordion>
           <Accordion.Item value="others">
             <Accordion.Control>{t('emergency.otherPlaces')}</Accordion.Control>
             <Accordion.Panel>
               <Stack>
-                <RegionContacts regions={others} />
+                <RegionContacts regions={others} numbers={numbers} />
               </Stack>
             </Accordion.Panel>
           </Accordion.Item>

@@ -1,9 +1,9 @@
 import { Accordion, List, Stack, Text } from '@mantine/core';
 import { useCatalog } from '@/api';
+import { ExternalLinks } from '@/features/offline';
 import { SourceLinks } from '@/features/results';
 import { useLabels, useSettings } from '@/features/session';
 import { useTranslation } from '@/i18n';
-import { LinkList } from '@/ui';
 
 const FOLK_TEST = 'folk-test';
 const ADVICE = ['photo-only', FOLK_TEST, 'cook-it-out'];
@@ -48,7 +48,7 @@ export function GeneralAdvice() {
           <Accordion.Control>{t('videos.title')}</Accordion.Control>
           <Accordion.Panel>
             <Text mb="sm">{t('videos.text')}</Text>
-            <LinkList links={videos} />
+            <ExternalLinks links={videos} />
           </Accordion.Panel>
         </Accordion.Item>
       )}
